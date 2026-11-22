@@ -290,16 +290,23 @@ body{
 
 
 \n
-/* Premium scroll-and-select wish box: no search field. */
+/* Wish selector opens a large overlay picker, like the country dropdown. */
 .message-card:has(.wish-selector){height:auto;min-height:0;overflow:visible;padding:0;border:0;background:transparent;box-shadow:none;}
-.wish-selector{position:relative;width:100%;padding:10px;border:2px solid #ffbf16;border-radius:13px;background:linear-gradient(145deg,#102341,#061126);box-shadow:0 8px 20px rgba(0,0,0,.28);}
-.wish-selector-heading{margin:2px 2px 9px;color:#ffdf8a;text-align:center;font:900 14px/1.35 Arial,Helvetica,sans-serif;}
-#wish{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;}
-.wish-options{display:grid;gap:7px;max-height: min(48vh,390px);overflow-y:auto;margin-top:0;padding:2px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
-.wish-option{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(255,207,93,.45);border-radius:8px;background:linear-gradient(135deg,#203957,#0b1b32);color:#ffdf8a;text-align:left;font:800 13px/1.35 Arial,Helvetica,sans-serif;cursor:pointer;}
+.wish-selector{position:relative;width:100%;}
+.wish-selector-heading{margin:0 0 7px;color:#ffdf8a;text-align:center;font:900 14px/1.35 Arial,Helvetica,sans-serif;}
+#wish{display:none;}
+#wishPickerButton{display:block;width:100%;min-height:48px;padding:12px 42px 12px 14px;border:2px solid #ffbf16;border-radius:10px;background:linear-gradient(135deg,rgba(4,15,37,.98),rgba(5,24,51,.96));color:#fff;font:800 15px Arial,Helvetica,sans-serif;text-align:left;position:relative;}
+#wishPickerButton:after{content:"";position:absolute;right:17px;top:19px;width:9px;height:9px;border-right:2px solid #ffbf16;border-bottom:2px solid #ffbf16;transform:rotate(45deg);}
+#wishPickerOverlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);padding:14px 10px;align-items:center;justify-content:center;}
+#wishPickerOverlay.open{display:flex;}
+.wish-picker-panel{width:100%;max-width:650px;height:min(88vh,760px);display:flex;flex-direction:column;border:2px solid #ffbf16;border-radius:14px;background:linear-gradient(145deg,#102341,#061126);box-shadow:0 12px 35px rgba(0,0,0,.6);overflow:hidden;}
+.wish-picker-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid rgba(255,191,22,.4);color:#ffdf8a;font-weight:900;}
+#wishPickerClose{border:1px solid #ffbf16;border-radius:8px;background:#07152f;color:#fff;padding:8px 12px;font-weight:800;}
+.wish-options{display:grid;gap:7px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px;flex:1;min-height:0;}
+.wish-option{width:100%;min-height:46px;padding:11px 12px;border:1px solid rgba(255,207,93,.45);border-radius:8px;background:linear-gradient(135deg,#203957,#0b1b32);color:#ffdf8a;text-align:left;font:800 14px/1.35 Arial,Helvetica,sans-serif;cursor:pointer;}
 .wish-option:active,.wish-option[aria-selected="true"]{background:linear-gradient(135deg,#8b6b25,#493714);border-color:#ffe08a;color:#fff;}
 .wish-no-results{padding:13px 9px;color:#e7eaf1;text-align:center;font:700 13px/1.4 Arial,Helvetica,sans-serif;}
-.selected-wish-label{margin-top:8px;padding:9px 10px;border-radius:8px;background:rgba(255,191,22,.09);color:#ffdf8a;font:700 12px/1.4 Arial,Helvetica,sans-serif;}
+.selected-wish-label{margin-top:7px;padding:9px 10px;border-radius:8px;background:rgba(255,191,22,.09);color:#ffdf8a;font:700 12px/1.4 Arial,Helvetica,sans-serif;}
 
 </style>
 </head>
@@ -321,11 +328,17 @@ HOW MANY GOOD THINGS IN LIFE<br>
 
 <div class="wish-selector">
 <div class="wish-selector-heading">SELECT A WISH FOR THE CELEBRANT</div>
-<div id="wishOptions" class="wish-options" role="listbox" aria-label="Available wishes"></div>
-<select id="wish" required aria-label="Selected wish" tabindex="-1">
+<button id="wishPickerButton" type="button">SELECT A WISH</button>
+<select id="wish" required aria-label="Selected wish">
 <option value="" selected disabled>SELECT A WISH</option>
 </select>
 <div id="selectedWishLabel" class="selected-wish-label" aria-live="polite">Choose a wish from the list.</div>
+</div>
+<div id="wishPickerOverlay" aria-hidden="true">
+<div class="wish-picker-panel" role="dialog" aria-modal="true" aria-label="Select a wish">
+<div class="wish-picker-top"><span>SELECT A WISH FOR THE CELEBRANT</span><button id="wishPickerClose" type="button">CLOSE ✕</button></div>
+<div id="wishOptions" class="wish-options" role="listbox" aria-label="Available wishes"></div>
+</div>
 </div>
 
 </div>
@@ -447,6 +460,24 @@ function makeWish(index){
     const openingIndex=Math.floor(index/(wishConcepts.length*wishQualities.length));
     return `${wishOpenings[openingIndex]} ${wishQualities[qualityIndex]} ${wishConcepts[conceptIndex]} and good things in life`;
 }
+const wishPickerButton=document.getElementById("wishPickerButton");
+const wishPickerOverlay=document.getElementById("wishPickerOverlay");
+const wishPickerClose=document.getElementById("wishPickerClose");
+function openWishPicker(){
+    wishPickerOverlay.classList.add("open");
+    wishPickerOverlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+}
+function closeWishPicker(){
+    wishPickerOverlay.classList.remove("open");
+    wishPickerOverlay.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+}
+wishPickerButton.addEventListener("click",openWishPicker);
+wishPickerClose.addEventListener("click",closeWishPicker);
+wishPickerOverlay.addEventListener("click",event=>{
+    if(event.target===wishPickerOverlay) closeWishPicker();
+});
 function selectWish(phrase,choice){
     wish.replaceChildren();
     const selected=document.createElement("option");
@@ -457,7 +488,9 @@ function selectWish(phrase,choice){
     wish.value=phrase;
     wishOptions.querySelectorAll(".wish-option").forEach(item=>item.setAttribute("aria-selected","false"));
     choice.setAttribute("aria-selected","true");
+    wishPickerButton.textContent=phrase;
     selectedWishLabel.textContent="SELECTED WISH: "+phrase;
+    closeWishPicker();
 }
 function appendWishChoices(){
     const stop=Math.min(nextWishIndex+WISH_BATCH_SIZE,TOTAL_UNIQUE_WISHES);
@@ -481,7 +514,7 @@ function appendWishChoices(){
 }
 appendWishChoices();
 wishOptions.addEventListener("scroll",()=>{
-    if(wishOptions.scrollTop+wishOptions.clientHeight>=wishOptions.scrollHeight-70 && nextWishIndex<TOTAL_UNIQUE_WISHES){
+    if(wishOptions.scrollTop+wishOptions.clientHeight>=wishOptions.scrollHeight-120 && nextWishIndex<TOTAL_UNIQUE_WISHES){
         appendWishChoices();
     }
 });
@@ -496,6 +529,8 @@ form.addEventListener("reset",()=>{
         wish.appendChild(placeholder);
         wishOptions.replaceChildren();
         nextWishIndex=0;
+        wishPickerButton.textContent="SELECT A WISH";
+        closeWishPicker();
         selectedWishLabel.textContent="Choose a wish from the list.";
         appendWishChoices();
     },0);
