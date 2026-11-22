@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Birthday Wishes</title>
+<title>Kulzzy Radio | Celebration Announcements</title>
 
 <style>
 *{box-sizing:border-box;}
@@ -256,7 +256,16 @@ body{
 .celebration-choice{width:100%;min-height:48px;padding:11px 12px;border:1px solid rgba(255,255,255,.28);border-radius:9px;text-align:left;font:800 14px/1.3 Arial,Helvetica,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
 .celebration-choice:active{transform:scale(.99);filter:brightness(1.12);}
 .celebration-choice[aria-selected="true"]{outline:2px solid #fff;outline-offset:1px;}
+
 @media(min-width:620px){.celebration-picker-menu{max-height:480px;}.celebration-choice{font-size:14px;}}
+.subcategory-heading{grid-column:1/-1;margin:3px 0 -3px;padding:12px 13px;border:1px solid rgba(214,180,93,.65);border-radius:11px;background:linear-gradient(120deg,#172b49,#09172d);color:#f5d889;font:900 12px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.55px;text-align:center;}
+.subcategory-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px;border:1px solid rgba(214,180,93,.75);border-radius:14px;background:radial-gradient(circle at top left,rgba(214,180,93,.13),transparent 48%),linear-gradient(145deg,#101f38,#061126 75%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.2);}
+.subcategory-placeholder{grid-column:1/-1;padding:13px 8px;color:#cbd5e5;font:700 13px/1.5 Arial,Helvetica,sans-serif;text-align:center;}
+.subcategory-choice{min-height:53px;padding:10px 9px;border:1px solid rgba(224,193,119,.55);border-radius:10px;background:linear-gradient(145deg,#263c5b,#101d33 72%);color:#fff4d3;font:800 12px/1.35 Arial,Helvetica,sans-serif;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 3px 8px rgba(0,0,0,.2);cursor:pointer;}
+.subcategory-choice:before{content:"✦";margin-right:7px;color:#f5d889;}
+.subcategory-choice[aria-pressed="true"]{border:2px solid #ffd76a;background:linear-gradient(135deg,#8b6b25,#4d3b19);color:#fff;box-shadow:0 0 0 2px rgba(255,215,106,.15),0 5px 13px rgba(0,0,0,.3);}
+@media(max-width:380px){.subcategory-grid{grid-template-columns:1fr;}}
+
 
 .announcement-send{display:block;width:100%;min-height:48px;padding:12px;border:2px solid #ffbf16;border-radius:12px;background:#ffbf16;color:#07152f;font-size:15px;font-weight:950;cursor:pointer;}
 .announcement-send:disabled{opacity:.65;cursor:not-allowed;}
@@ -280,7 +289,19 @@ body{
 
 
 
-\n</style>
+\n
+/* Premium scroll-and-select wish box: no search field. */
+.message-card:has(.wish-selector){height:auto;min-height:0;overflow:visible;padding:0;border:0;background:transparent;box-shadow:none;}
+.wish-selector{position:relative;width:100%;padding:10px;border:2px solid #ffbf16;border-radius:13px;background:linear-gradient(145deg,#102341,#061126);box-shadow:0 8px 20px rgba(0,0,0,.28);}
+.wish-selector-heading{margin:2px 2px 9px;color:#ffdf8a;text-align:center;font:900 14px/1.35 Arial,Helvetica,sans-serif;}
+#wish{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;}
+.wish-options{display:grid;gap:7px;max-height: min(48vh,390px);overflow-y:auto;margin-top:0;padding:2px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+.wish-option{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(255,207,93,.45);border-radius:8px;background:linear-gradient(135deg,#203957,#0b1b32);color:#ffdf8a;text-align:left;font:800 13px/1.35 Arial,Helvetica,sans-serif;cursor:pointer;}
+.wish-option:active,.wish-option[aria-selected="true"]{background:linear-gradient(135deg,#8b6b25,#493714);border-color:#ffe08a;color:#fff;}
+.wish-no-results{padding:13px 9px;color:#e7eaf1;text-align:center;font:700 13px/1.4 Arial,Helvetica,sans-serif;}
+.selected-wish-label{margin-top:8px;padding:9px 10px;border-radius:8px;background:rgba(255,191,22,.09);color:#ffdf8a;font:700 12px/1.4 Arial,Helvetica,sans-serif;}
+
+</style>
 </head>
 
 <body>
@@ -298,11 +319,14 @@ HOW MANY GOOD THINGS IN LIFE<br>
 <div class="message-card">
 
 
-<select id="wish" required aria-label="Select how many good things in life you wish our celebrant">
-<option value="" selected disabled>
-SELECT HOW MANY GOOD THINGS IN LIFE YOU WISH OUR CELEBRANT
-</option>
+<div class="wish-selector">
+<div class="wish-selector-heading">SELECT A WISH FOR THE CELEBRANT</div>
+<div id="wishOptions" class="wish-options" role="listbox" aria-label="Available wishes"></div>
+<select id="wish" required aria-label="Selected wish" tabindex="-1">
+<option value="" selected disabled>SELECT A WISH</option>
 </select>
+<div id="selectedWishLabel" class="selected-wish-label" aria-live="polite">Choose a wish from the list.</div>
+</div>
 
 </div>
 
@@ -350,17 +374,20 @@ SELECT HOW MANY GOOD THINGS IN LIFE YOU WISH OUR CELEBRANT
             <option value="8:00 PM — 📚 Professional Qualification Celebration">📚 Professional Qualification Celebration</option>
             <option value="9:00 PM — 🥇 Sports Victory Celebration">🥇 Sports Victory Celebration</option>
             <option value="10:00 PM — 🙏 Personal Victory Celebration">🙏 Personal Victory Celebration</option>
-            <option value="11:00 PM — ⛪ Spiritual Celebration">⛪ Spiritual Celebration</option>
             <option value="12:00 AM — 🎉 New Beginning Celebration">🎉 New Beginning Celebration</option>
             <option value="1:00 AM — 🏢 Entrepreneurship Celebration">🏢 Entrepreneurship Celebration</option>
             <option value="2:00 AM — 🌟 Project Achievement Celebration">🌟 Project Achievement Celebration</option>
             <option value="3:00 AM — 🤝 Reunion Celebration">🤝 Reunion Celebration</option>
             <option value="4:00 AM — 🎖️ Promotion Celebration">🎖️ Promotion Celebration</option>
             <option value="5:00 AM — ❤️ Everyday Happiness Celebration">❤️ Everyday Happiness Celebration</option>
-
+            <option value="6:00 AM — 🌿 Health & Wellness Celebration">🌿 Health &amp; Wellness Celebration</option>
+            <option value="7:00 AM — 🌎 Travel & Adventure Celebration">🌎 Travel &amp; Adventure Celebration</option>
         </select>
-        <textarea id="celebrationDetails" name="celebrationDetails" rows="3" placeholder="Tell us a few words about this celebration (maximum 30 words)" aria-label="A few words about this celebration"></textarea>
-        <div id="celebrationWordCount" class="announcement-word-count" aria-live="polite">0 / 30 words</div>
+        <div class="subcategory-heading" id="subcategoryHeading">SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES</div>
+        <div id="subcategoryGrid" class="subcategory-grid" role="group" aria-label="Celebration subcategories">
+            <div class="subcategory-placeholder">Your subcategories will appear here.</div>
+        </div>
+        <input type="hidden" id="celebrationSubcategory" name="celebrationSubcategory" value="">
         <select id="announcementCountry" name="country" aria-label="Select your country" required>
             <option value="" selected disabled>SELECT YOUR COUNTRY</option>
         </select>
@@ -406,28 +433,73 @@ const wishActivity=document.getElementById("wishActivity");
 const status=document.getElementById("status");
 const button=form.querySelector(".send");
 
-function formatNumber(number){
-    return number.toLocaleString("en-US");
+const wishOpenings=["Unlimited", "Unstoppable", "Uncountable", "Boundless", "Endless", "Limitless", "Infinite", "Abundant", "Overflowing", "Everlasting", "Unending", "Countless", "Plentiful", "Immeasurable", "Unfailing", "Unceasing", "Ceaseless", "Perpetual", "Constant", "Continuous", "Uninterrupted", "Unrestricted", "Expansive", "Enormous", "Exceptional", "Extraordinary", "Remarkable", "Incredible", "Wonderful", "Beautiful", "Magnificent", "Splendid", "Glorious", "Radiant", "Brilliant", "Golden", "Precious", "Valuable", "Rewarding", "Fulfilling", "Meaningful", "Inspiring", "Uplifting", "Empowering", "Refreshing", "Delightful", "Blissful", "Joyful", "Cheerful", "Peaceful", "Harmonious", "Hopeful", "Successful", "Prosperous", "Thriving", "Flourishing", "Fruitful", "Bountiful", "Generous", "Gracious", "Heartwarming", "Heartfelt", "Unforgettable", "Unmatched", "Unsurpassed", "Unrivalled", "Unshakable", "Unwavering", "Steadfast", "Resilient", "Strong", "Vibrant", "Lively", "Dynamic", "Positive", "Optimistic", "Promising", "Encouraging", "Enriching", "Enchanting", "Magical", "Marvelous", "Fantastic", "Superb", "Outstanding", "Superior", "Premier", "Premium", "Perfect", "Glowing", "Serene", "Tranquil", "Comforting", "Exciting", "Adventurous", "Creative", "Abiding", "Unbounded", "Unbreakable", "Unassailable"];
+const wishQualities=["lasting", "growing", "radiant", "beautiful", "joyful", "peaceful", "meaningful", "fulfilling", "rewarding", "exciting", "inspiring", "uplifting", "empowering", "refreshing", "delightful", "blissful", "cheerful", "harmonious", "hopeful", "successful", "prosperous", "thriving", "flourishing", "fruitful", "bountiful", "generous", "gracious", "heartwarming", "heartfelt", "unforgettable", "unmatched", "unwavering", "steadfast", "resilient", "strong", "vibrant", "lively", "dynamic", "positive", "optimistic", "promising", "encouraging", "enriching", "enchanting", "marvelous", "fantastic", "superb", "outstanding", "excellent", "remarkable", "extraordinary", "splendid", "glorious", "precious", "valuable", "serene", "tranquil", "comforting", "adventurous", "creative", "abundant", "overflowing", "everlasting", "unending", "limitless", "unlimited", "unstoppable", "uncountable", "boundless", "endless", "infinite", "immeasurable", "unfailing", "constant", "continuous", "unbroken", "steady", "bright", "brilliant", "golden", "graceful", "healthy", "wholesome", "balanced", "productive", "ambitious", "confident", "courageous", "determined", "passionate", "loving", "caring", "kind", "gentle", "blooming", "brimming", "calming", "dependable", "effortless", "energising"];
+const wishConcepts=["happiness", "joy", "love", "peace", "success", "prosperity", "good health", "wellbeing", "comfort", "confidence", "courage", "kindness", "friendship", "fulfilment", "achievement", "opportunity", "progress", "growth", "abundance", "wealth", "wisdom", "creativity", "inspiration", "hope", "laughter", "smiles", "beauty", "adventure", "discovery", "learning", "knowledge", "understanding", "patience", "strength", "resilience", "freedom", "stability", "harmony", "connection", "gratitude", "contentment", "excellence", "recognition", "celebration", "compassion", "good fortune", "good news", "good memories", "beautiful moments", "meaningful experiences", "open doors", "new opportunities", "bright days", "pleasant surprises", "lasting memories", "personal growth", "professional success", "financial success", "career progress", "creative ideas", "brilliant achievements", "valuable friendships", "loving relationships", "peaceful moments", "healthy choices", "positive energy", "inner strength", "clear direction", "determination", "good decisions", "successful journeys", "fulfilling experiences", "exciting discoveries", "remarkable milestones", "beautiful beginnings", "lasting friendships", "shared laughter", "heartfelt moments", "valuable lessons", "personal victories", "career victories", "life achievements", "creative breakthroughs", "successful projects", "prosperous ventures", "joyful gatherings", "memorable adventures", "peaceful days", "bright possibilities", "lasting comfort", "deep fulfilment", "renewed hope", "steady progress", "good experiences", "beautiful surprises", "meaningful connections", "lasting success", "accomplishments", "advancements", "affection"];
+const TOTAL_UNIQUE_WISHES=wishOpenings.length*wishQualities.length*wishConcepts.length;
+const wishOptions=document.getElementById("wishOptions");
+const selectedWishLabel=document.getElementById("selectedWishLabel");
+let nextWishIndex=0;
+const WISH_BATCH_SIZE=40;
+function makeWish(index){
+    const conceptIndex=index%wishConcepts.length;
+    const qualityIndex=Math.floor(index/wishConcepts.length)%wishQualities.length;
+    const openingIndex=Math.floor(index/(wishConcepts.length*wishQualities.length));
+    return `${wishOpenings[openingIndex]} ${wishQualities[qualityIndex]} ${wishConcepts[conceptIndex]} and good things in life`;
 }
-
-function addWish(number,unit){
-    const option=document.createElement("option");
-    option.value=`${formatNumber(number)} ${unit} good things in life`;
-    option.textContent=`${formatNumber(number)} ${unit} good things in life`;
-    wish.appendChild(option);
+function selectWish(phrase,choice){
+    wish.replaceChildren();
+    const selected=document.createElement("option");
+    selected.value=phrase;
+    selected.textContent=phrase;
+    selected.selected=true;
+    wish.appendChild(selected);
+    wish.value=phrase;
+    wishOptions.querySelectorAll(".wish-option").forEach(item=>item.setAttribute("aria-selected","false"));
+    choice.setAttribute("aria-selected","true");
+    selectedWishLabel.textContent="SELECTED WISH: "+phrase;
 }
-
-for(let number=1;number<=9999;number++){
-    addWish(number,"million");
+function appendWishChoices(){
+    const stop=Math.min(nextWishIndex+WISH_BATCH_SIZE,TOTAL_UNIQUE_WISHES);
+    for(;nextWishIndex<stop;nextWishIndex++){
+        const phrase=makeWish(nextWishIndex);
+        const choice=document.createElement("button");
+        choice.type="button";
+        choice.className="wish-option";
+        choice.textContent=phrase;
+        choice.setAttribute("role","option");
+        choice.setAttribute("aria-selected","false");
+        choice.addEventListener("click",()=>selectWish(phrase,choice));
+        wishOptions.appendChild(choice);
+    }
+    if(nextWishIndex>=TOTAL_UNIQUE_WISHES){
+        const endNote=document.createElement("div");
+        endNote.className="wish-no-results";
+        endNote.textContent="You have reached the end of the wish collection.";
+        if(!wishOptions.querySelector(".wish-no-results")) wishOptions.appendChild(endNote);
+    }
 }
-
-for(let number=1;number<=9999;number++){
-    addWish(number,"billion");
-}
-
-for(let number=1;number<=9999;number++){
-    addWish(number,"trillion");
-}
+appendWishChoices();
+wishOptions.addEventListener("scroll",()=>{
+    if(wishOptions.scrollTop+wishOptions.clientHeight>=wishOptions.scrollHeight-70 && nextWishIndex<TOTAL_UNIQUE_WISHES){
+        appendWishChoices();
+    }
+});
+form.addEventListener("reset",()=>{
+    setTimeout(()=>{
+        wish.replaceChildren();
+        const placeholder=document.createElement("option");
+        placeholder.value="";
+        placeholder.textContent="SELECT A WISH";
+        placeholder.disabled=true;
+        placeholder.selected=true;
+        wish.appendChild(placeholder);
+        wishOptions.replaceChildren();
+        nextWishIndex=0;
+        selectedWishLabel.textContent="Choose a wish from the list.";
+        appendWishChoices();
+    },0);
+});
 
 const countries = ["Nigeria","Kosovo","Afghanistan","Albania","Algeria","American Samoa","Andorra","Angola","Anguilla","Antarctica","Antigua and Barbuda","Argentina","Armenia","Aruba","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bonaire, Sint Eustatius and Saba","Bosnia and Herzegovina","Botswana","Bouvet Island","Brazil","British Indian Ocean Territory","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Cayman Islands","Central African Republic","Chad","Chile","China","Christmas Island","Cocos (Keeling) Islands","Colombia","Comoros","Congo (Republic of the)","Cook Islands","Costa Rica","Croatia","Cuba","Curaçao","Cyprus","Czechia","Côte d’Ivoire","Democratic Republic of the Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Falkland Islands (Malvinas)","Faroe Islands","Fiji","Finland","France","French Guiana","French Polynesia","French Southern Territories","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guernsey","Guinea","Guinea-Bissau","Guyana","Haiti","Heard Island and McDonald Islands","Holy See (Vatican City State)","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Isle of Man","Israel","Italy","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macao","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Martinique","Mauritania","Mauritius","Mayotte","Mexico","Micronesia, Federated States of","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Caledonia","New Zealand","Nicaragua","Niger","Niue","Norfolk Island","North Korea","North Macedonia","Northern Mariana Islands","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Pitcairn","Poland","Portugal","Puerto Rico","Qatar","Romania","Russia","Rwanda","Réunion","Saint Barthélemy","Saint Helena, Ascension and Tristan da Cunha","Saint Kitts and Nevis","Saint Lucia","Saint Martin (French part)","Saint Pierre and Miquelon","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Sint Maarten (Dutch part)","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Georgia and the South Sandwich Islands","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Svalbard and Jan Mayen","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tokelau","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Turks and Caicos Islands","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","United States Minor Outlying Islands","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Virgin Islands, British","Virgin Islands, U.S.","Wallis and Futuna","Western Sahara","Yemen","Zambia","Zimbabwe","Åland Islands"];
 countries.forEach((name)=>{
@@ -450,19 +522,11 @@ function randomItem(items){
 }
 
 function refreshWishActivity(submittedWishes=[]){
-    const wishOptions=Array.from(wish.options).filter(option=>option.value);
-    const shuffled=wishOptions.slice();
-    for(let i=shuffled.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
-    }
-
-    // Keep the normal random wishes moving even when nobody has submitted a wish.
+    // Show a few sample wishes while retaining every existing public submission.
     const cards=[];
-    shuffled.slice(0,5).forEach(option=>cards.push({
-        message:option.textContent,
-        country:randomItem(countries)
-    }));
+    const sampleIndexes=new Set();
+    while(sampleIndexes.size<5) sampleIndexes.add(Math.floor(Math.random()*TOTAL_UNIQUE_WISHES));
+    sampleIndexes.forEach(index=>cards.push({message:makeWish(index),country:randomItem(countries)}));
 
     // Add real public submissions to the same moving ticker as they arrive.
     submittedWishes.slice(0,12).forEach(item=>cards.push({
@@ -505,11 +569,9 @@ function refreshWishActivity(submittedWishes=[]){
 function listenForPublicWishes(){
     onValue(ref(db,"birthdayWishes"),(snapshot)=>{
         const data=snapshot.val()||{};
-        // Only exact choices from the public selector are allowed into the moving ticker.
-        // Older/custom messages remain in Firebase but are excluded from this display.
-        const validWishPattern=/^(?:[1-9]\d{0,3}|[1-9]\d{0,2}(?:,\d{3})) (?:million|billion|trillion) good things in life$/;
+        // Keep older wishes visible too; the admin can review, edit or delete them later.
         const submitted=Object.values(data)
-            .filter(item=>item && item.requestType!=="liveAnnouncement" && validWishPattern.test(String(item.message||"").trim()))
+            .filter(item=>item && item.requestType!=="liveAnnouncement" && String(item.message||"").trim())
             .sort((a,b)=>getWishTimestamp(b.createdAt)-getWishTimestamp(a.createdAt));
         refreshWishActivity(submitted);
     },(error)=>{
@@ -540,7 +602,7 @@ form.addEventListener("submit",async(e)=>{
 
     if(!selectedWish || !selectedCountry){
         showStatus(
-            "Please select a wish quantity and your country.",
+            "Please select a wish and your country.",
             true
         );
         return;
@@ -607,16 +669,39 @@ function showAnnouncementStatus(message,error=false){
     announcementStatus.className="announcement-status show"+(error?" error":"");
 }
 
-// Build a fully styled category menu instead of relying on Android's native select popup.
+// Main celebration picker and premium subcategory cards.
 const celebrationSelect=document.getElementById("celebrationType");
-const celebrationPalette=[
- ["#8A6A16","#FFF4C2"],["#596575","#FFFFFF"],["#DCEBFA","#10243A"],["#123B68","#EAF4FF"],
- ["#14543D","#E8FFF3"],["#702B3B","#FFF0F2"],["#6A4B91","#FFFFFF"],["#9B5A22","#FFF4E7"],
- ["#274B55","#F0FFFF"],["#6B4F2A","#FFF7E6"],["#46566D","#FFFFFF"],["#1D477A","#F3F8FF"],
- ["#285B4B","#F0FFF8"],["#7A344E","#FFF2F6"],["#3F4C5B","#FFFFFF"],["#6C5A22","#FFFBE6"],
- ["#354B78","#F1F5FF"],["#5A3B70","#FFF5FF"],["#8C6B25","#FFF8DB"],["#3C5969","#F2FBFF"],
- ["#355B3E","#F2FFF3"],["#71465D","#FFF4F8"],["#5A6470","#FFFFFF"],["#8B6A2D","#FFF9E8"]
-];
+const subcategoryGrid=document.getElementById("subcategoryGrid");
+const subcategoryHeading=document.getElementById("subcategoryHeading");
+const subcategoryInput=document.getElementById("celebrationSubcategory");
+const celebrationSubcategories={
+"Birthday Celebration":["Birthday Celebration","Milestone Birthday","First Birthday","Teenage Birthday","18th Birthday","21st Birthday","30th Birthday","40th Birthday","50th Birthday","60th Birthday","70th Birthday","80th Birthday","90th Birthday","100th Birthday","Surprise Birthday","Belated Birthday","Birthday Appreciation"],
+"Career Celebration":["New Job Celebration","First Day at Work","Career Advancement","Career Milestone","Career Anniversary","Work Anniversary","Retirement Celebration","Career Change","Career Comeback","Professional Growth","Outstanding Employee","Employee of the Year"],
+"Academic Achievement":["Graduation Celebration","University Graduation","College Graduation","High School Graduation","Master's Degree Achievement","Doctoral Graduation","Academic Excellence","Best Graduating Student","Scholarship Achievement","Academic Award","Examination Success","Admission Celebration","First-Class Honours","Research Achievement"],
+"Marriage Celebration":["Wedding Celebration","Engagement Celebration","Wedding Anniversary","Silver Wedding Anniversary","Golden Wedding Anniversary","Diamond Wedding Anniversary","Proposal Celebration","Bridal Shower","Bachelor Celebration","Marriage Milestone","Vow Renewal","Newlywed Celebration"],
+"New Baby Celebration":["New Baby Arrival","First Child Celebration","Twins Arrival","Triplets Arrival","Baby Naming Celebration","Baby Shower","Pregnancy Announcement","Expectant Parents Celebration","Baby's First Month","Baby's First Year","Adoption Celebration","New Parent Celebration"],
+"Recognition Celebration":["Lifetime Achievement Award","Excellence Award","Outstanding Performance","Humanitarian Award","Community Impact Award","Leadership Recognition","Employee Recognition","Public Recognition","Hall of Fame Induction","National Recognition","International Recognition","Special Honour","Appreciation Award"],
+"Business Success Celebration":["Business Anniversary","Business Expansion","New Business Launch","Business Milestone","Record Sales Achievement","Business Partnership","Customer Appreciation","Business Award","Brand Recognition","Company Achievement","Business Breakthrough","Successful Investment","Business Growth"],
+"Property Celebration":["New House Celebration","New Home Celebration","Housewarming","Property Acquisition","Land Ownership","First Home Purchase","Property Investment","New Apartment","New Office Building","Property Development Completion","Building Completion","Home Renovation Completion"],
+"Financial Breakthrough Celebration":["First Million Celebration","Financial Independence","Debt-Free Celebration","Major Investment Success","Financial Milestone","First Salary Celebration","First Business Income","Wealth Creation Milestone","Financial Recovery","Savings Target Achievement","Investment Returns","Financial Freedom"],
+"Personal Achievement Celebration":["Personal Milestone","Dream Come True","Goal Achievement","Personal Transformation","Self-Development Achievement","New Personal Record","Personal Growth","Major Life Achievement","Successful Challenge Completion","Independence Achievement","Life-Changing Achievement","Personal Excellence"],
+"Creative Achievement Celebration":["Music Release","Album Launch","Single Release","Movie Premiere","Book Launch","Art Exhibition","Photography Achievement","Fashion Collection Launch","Creative Award","Entertainment Achievement","Acting Achievement","Directing Achievement","Writing Achievement","Creative Milestone"],
+"Family Celebration":["Family Reunion","Parents' Anniversary","Family Milestone","Family Achievement","Parents' Appreciation","Sibling Appreciation","Family Homecoming","Family Success","Family Heritage Celebration","Family Togetherness","Special Family Gathering"],
+"Leadership Celebration":["Leadership Appointment","Leadership Achievement","New Executive Appointment","Board Appointment","Director Appointment","CEO Appointment","Presidential Appointment","Leadership Award","Public Service Achievement","Leadership Anniversary","Outstanding Leadership","Global Leadership Recognition"],
+"International Achievement Celebration":["International Award","Global Recognition","International Graduation","International Appointment","Global Business Achievement","International Competition Victory","International Career Achievement","Global Innovation Award","International Fellowship","International Scholarship","Global Milestone","International Representation"],
+"Professional Qualification Celebration":["Professional Certification","Doctorate Qualification","Master's Qualification","Professional Licence","Fellowship Achievement","Chartered Status","Professional Membership","Board Certification","Specialised Training Completion","Professional Examination Success","Industry Qualification","Expert Accreditation"],
+"Sports Victory Celebration":["Championship Victory","Tournament Victory","League Title Victory","Gold Medal Achievement","Silver Medal Achievement","Bronze Medal Achievement","Sports Record Achievement","Athlete of the Year","Sports Career Milestone","Team Victory","Individual Sports Achievement","International Sports Victory","Sports Retirement"],
+"Personal Victory Celebration":["Overcoming Difficulties","Recovery Milestone","New Life Milestone","Successful Surgery Recovery","Personal Survival Story","Addiction Recovery Milestone","Completing a Difficult Journey","Overcoming Personal Challenges","Second Chance Celebration","Major Personal Victory","Life Comeback","Personal Resilience Achievement"],
+"New Beginning Celebration":["New Chapter in Life","New Relationship","New Home","New Career","New Business","New Country","New Journey","New Opportunity","New Partnership","Fresh Start","New Lifestyle","New Adventure"],
+"Entrepreneurship Celebration":["Startup Launch","First Business Launch","Entrepreneur of the Year","Startup Funding Achievement","Business Innovation","Franchise Launch","New Branch Opening","Business Expansion","Startup Anniversary","Entrepreneurial Award","Successful Business Exit","Business Ownership Milestone"],
+"Project Achievement Celebration":["Project Completion","Project Launch","Successful Project Delivery","Construction Project Completion","Technology Project Launch","Research Project Achievement","Innovation Project","Community Project Achievement","Major Contract Achievement","Product Launch","Project Award","International Project Recognition"],
+"Reunion Celebration":["School Reunion","University Reunion","Class Reunion","Alumni Reunion","Childhood Friends Reunion","Family Reunion","Old Friends Reunion","Workplace Reunion","Military Veterans Reunion","Team Reunion","Anniversary Reunion"],
+"Promotion Celebration":["Workplace Promotion","Executive Promotion","Management Promotion","Director Promotion","Senior Management Appointment","Military Rank Promotion","Academic Promotion","Professional Promotion","Leadership Promotion","Career Advancement","Appointment to Higher Office"],
+"Everyday Happiness Celebration":["Love Appreciation","Friendship Appreciation","Thank You Celebration","Special Surprise","Good News Celebration","Life Appreciation","Friendship Anniversary","Relationship Anniversary","Personal Appreciation","Someone Special Celebration","Unexpected Happiness","Just Because Celebration","Congratulations Celebration","Everyday Joy"],
+"Health & Wellness Celebration":["Health Milestone","Wellness Achievement","Fitness Goal Achievement","Personal Best Fitness Record","Healthy Lifestyle Milestone","Wellness Journey Milestone","Wellbeing Achievement"],
+"Travel & Adventure Celebration":["First International Trip","First Solo Trip","World Travel Milestone","Travel Anniversary","Dream Destination Visit","Successful Expedition","Adventure Achievement","Mountain Climbing Achievement","Ocean Adventure","Cross-Country Journey","Study Abroad Journey","Relocation Celebration"]
+};
+const celebrationPalette=[["#8A6A16","#FFF4C2"],["#596575","#FFFFFF"],["#123B68","#EAF4FF"],["#14543D","#E8FFF3"],["#702B3B","#FFF0F2"],["#6A4B91","#FFFFFF"],["#9B5A22","#FFF4E7"],["#274B55","#F0FFFF"],["#6B4F2A","#FFF7E6"],["#46566D","#FFFFFF"],["#1D477A","#F3F8FF"],["#285B4B","#F0FFF8"],["#7A344E","#FFF2F6"],["#3F4C5B","#FFFFFF"],["#6C5A22","#FFFBE6"],["#354B78","#F1F5FF"],["#5A3B70","#FFF5FF"],["#8C6B25","#FFF8DB"],["#3C5969","#F2FBFF"],["#355B3E","#F2FFF3"],["#71465D","#FFF4F8"],["#5A6470","#FFFFFF"],["#8B6A2D","#FFF9E8"],["#31566B","#F1FAFF"],["#66502A","#FFF7E5"]];
 const picker=document.createElement("div");
 picker.className="celebration-picker";
 celebrationSelect.parentNode.insertBefore(picker,celebrationSelect);
@@ -638,23 +723,43 @@ categoryOptions.forEach((option,index)=>{
  choice.type="button";
  choice.className="celebration-choice";
  choice.textContent=option.textContent;
- choice.style.background=`linear-gradient(135deg,${celebrationPalette[index][0]},${celebrationPalette[index][0]}dd)`;
- choice.style.color=celebrationPalette[index][1];
+ const palette=celebrationPalette[index%celebrationPalette.length];
+ choice.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
+ choice.style.color=palette[1];
  choice.setAttribute("role","option");
  choice.setAttribute("aria-selected","false");
  choice.addEventListener("click",()=>{
   celebrationSelect.value=option.value;
-  celebrationSelect.dispatchEvent(new Event("change",{bubbles:true}));
   pickerTrigger.textContent=option.textContent;
-  pickerTrigger.style.background=`linear-gradient(135deg,${celebrationPalette[index][0]},${celebrationPalette[index][0]}dd)`;
-  pickerTrigger.style.color=celebrationPalette[index][1];
+  pickerTrigger.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
+  pickerTrigger.style.color=palette[1];
   pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>item.setAttribute("aria-selected","false"));
   choice.setAttribute("aria-selected","true");
   picker.classList.remove("open");
   pickerTrigger.setAttribute("aria-expanded","false");
+  showSubcategories(option.textContent.replace(/^[^\p{L}\p{N}]+\s*/u,"").trim());
  });
  pickerMenu.appendChild(choice);
 });
+function showSubcategories(category){
+ const items=celebrationSubcategories[category]||[];
+ subcategoryInput.value="";
+ subcategoryHeading.textContent=category.toUpperCase()+" — SELECT A SUBCATEGORY";
+ subcategoryGrid.replaceChildren();
+ items.forEach(label=>{
+  const card=document.createElement("button");
+  card.type="button";
+  card.className="subcategory-choice";
+  card.textContent=label;
+  card.setAttribute("aria-pressed","false");
+  card.addEventListener("click",()=>{
+   subcategoryGrid.querySelectorAll(".subcategory-choice").forEach(item=>item.setAttribute("aria-pressed","false"));
+   card.setAttribute("aria-pressed","true");
+   subcategoryInput.value=label;
+  });
+  subcategoryGrid.appendChild(card);
+ });
+}
 pickerTrigger.addEventListener("click",()=>{
  const isOpen=picker.classList.toggle("open");
  pickerTrigger.setAttribute("aria-expanded",String(isOpen));
@@ -672,46 +777,26 @@ document.addEventListener("keydown",event=>{
  }
 });
 
-const celebrationDetailsInput=document.getElementById("celebrationDetails");
-const celebrationWordCount=document.getElementById("celebrationWordCount");
-function countCelebrationWords(value){
-    return value.trim() ? value.trim().split(/\s+/).length : 0;
-}
-celebrationDetailsInput.addEventListener("input",()=>{
-    const words=celebrationDetailsInput.value.trim().split(/\s+/).filter(Boolean);
-    if(words.length>30){
-        celebrationDetailsInput.value=words.slice(0,30).join(" ");
-    }
-    celebrationWordCount.textContent=countCelebrationWords(celebrationDetailsInput.value)+" / 30 words";
-});
-
 announcementForm.addEventListener("submit",async(e)=>{
     e.preventDefault();
     const celebrantName=document.getElementById("celebrantName").value.trim();
     const celebrationType=document.getElementById("celebrationType").value.trim();
-    const celebrationDetails=celebrationDetailsInput.value.trim();
+    const celebrationSubcategory=document.getElementById("celebrationSubcategory").value.trim();
     const selectedAnnouncementCountry=announcementCountry.value.trim();
-
-    if(countCelebrationWords(celebrationDetails)>30){
-        showAnnouncementStatus("Please keep your celebration description within 30 words.",true);
+    if(!celebrantName||!celebrationType||!celebrationSubcategory||!selectedAnnouncementCountry){
+        showAnnouncementStatus("Please select a main celebration category and one subcategory, and complete the other required boxes.",true);
         return;
     }
-    if(!celebrantName||!celebrationType||!selectedAnnouncementCountry){
-        showAnnouncementStatus("Please complete all required boxes before submitting.",true);
-        return;
-    }
-
     announcementSend.disabled=true;
     announcementSend.textContent="SUBMITTING...";
     try{
-        if(!auth.currentUser){
-            await signInAnonymously(auth);
-        }
+        if(!auth.currentUser) await signInAnonymously(auth);
         await push(ref(db,"birthdayWishes"),{
             requestType:"liveAnnouncement",
             celebrantName,
             celebrationType,
-            celebrationDetails,
+            celebrationSubcategory,
+            celebrationDetails:celebrationSubcategory,
             country:selectedAnnouncementCountry,
             announcementDate:announcementDate.dataset.date || localDateKey(),
             message:"FREE LIVE ON-AIR ANNOUNCEMENT",
@@ -719,7 +804,13 @@ announcementForm.addEventListener("submit",async(e)=>{
             status:"new"
         });
         announcementForm.reset();
-        celebrationWordCount.textContent="0 / 30 words";
+        subcategoryInput.value="";
+        pickerTrigger.textContent="SELECT TYPE OF CELEBRATION";
+        pickerTrigger.style.background="";
+        pickerTrigger.style.color="";
+        pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>item.setAttribute("aria-selected","false"));
+        subcategoryHeading.textContent="SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES";
+        subcategoryGrid.innerHTML='<div class="subcategory-placeholder">Your subcategories will appear here.</div>';
         showAnnouncementStatus("Your free live on-air announcement request has been submitted successfully!");
     }catch(error){
         console.error("Live announcement request error:",error);
