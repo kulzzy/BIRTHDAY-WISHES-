@@ -33,12 +33,12 @@ button{border:0;border-radius:10px;cursor:pointer;font-weight:900}button:disable
 .screen-note{text-align:center;margin:-7px 0 16px;color:#b9c5d8;font-size:12px}
 .wish-inspiration{padding:2px 0 12px}
 .wish-inspiration h3{margin:0 0 12px;color:#ffbf16;font-size:18px;text-align:center}
-#wishActivity,#sampleWishActivity{position:relative;isolation:isolate;display:block;width:100%;margin:12px 0 0;padding:12px 0;border:1px solid rgba(255,191,22,.55);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(4,15,37,.98),rgba(5,24,51,.96));min-height:112px}
+#wishActivity{position:relative;isolation:isolate;display:block;width:100%;margin:12px 0 0;padding:12px 0;border:1px solid rgba(255,191,22,.55);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(4,15,37,.98),rgba(5,24,51,.96));min-height:112px}
 .wish-track{display:flex;align-items:stretch;gap:10px;width:max-content;animation:wishScroll 85s linear infinite}
-#wishActivity:hover .wish-track,#sampleWishActivity:hover .wish-track{animation-play-state:paused}
+#wishActivity:hover .wish-track{animation-play-state:paused}
 .wish-track-group{display:flex;align-items:stretch;gap:10px;padding-right:10px}
 @keyframes wishScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-#wishActivity::before,#sampleWishActivity::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 420'%3E%3Cg fill='%23ffd34d' stroke='%23ffd34d' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M85 100l42-35 55 8 25 24 44 8 19 31-22 22-8 35-27 12-17 47-26-4-14-37-32-18-13-39-28-15zM215 238l34 10 28 39-9 42-24 44-21-13-7-42-19-37zM353 85l33-21 43 9 17 23-15 18-39-3-19 15-20-14zM408 135l43-24 52 9 29 25 39-2 38 31-11 31-42 2-15 27-30-4-13 42-23 15-16-38-26-24-8-39-24-19zM462 265l35 8 23 29-13 47-24 20-16-38-18-22zM578 95l52-24 66 8 37 30 46 3 21 25-24 24-48-6-23 20-40-9-30 14-34-23-31-4-20-29zM739 254l34-13 38 16 14 30-22 22-40-6-23-21z'/%3E%3C/g%3E%3C/svg%3E");background-position:center;background-size:cover;background-repeat:no-repeat}
+#wishActivity::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 420'%3E%3Cg fill='%23ffd34d' stroke='%23ffd34d' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M85 100l42-35 55 8 25 24 44 8 19 31-22 22-8 35-27 12-17 47-26-4-14-37-32-18-13-39-28-15zM215 238l34 10 28 39-9 42-24 44-21-13-7-42-19-37zM353 85l33-21 43 9 17 23-15 18-39-3-19 15-20-14zM408 135l43-24 52 9 29 25 39-2 38 31-11 31-42 2-15 27-30-4-13 42-23 15-16-38-26-24-8-39-24-19zM462 265l35 8 23 29-13 47-24 20-16-38-18-22zM578 95l52-24 66 8 37 30 46 3 21 25-24 24-48-6-23 20-40-9-30 14-34-23-31-4-20-29zM739 254l34-13 38 16 14 30-22 22-40-6-23-21z'/%3E%3C/g%3E%3C/svg%3E");background-position:center;background-size:cover;background-repeat:no-repeat}
 .wish-activity-card{display:flex;flex:0 0 auto;flex-direction:column;justify-content:center;gap:5px;width:min(78vw,290px);min-height:82px;padding:11px 13px;border:1px solid rgba(255,191,22,.75);border-radius:10px;background:rgba(3,12,29,.94);color:#fff;overflow-wrap:anywhere}
 .wish-activity-text{font-size:14px;font-weight:900;line-height:1.35;color:#ffca31}.wish-activity-country{font-size:12px;font-weight:800;color:#e5eaf4}
 .slide-card{width:100%;max-width:720px;min-height:250px;margin:0 auto;padding:clamp(18px,4vw,30px);border:2px solid #d6b45d;border-radius:18px;background:linear-gradient(145deg,#fff8e7,#e8edf5 48%,#fff);color:#101b2d;box-shadow:0 12px 28px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:center;gap:13px}
@@ -52,8 +52,6 @@ button{border:0;border-radius:10px;cursor:pointer;font-weight:900}button:disable
 .word-count{font-size:12px;font-weight:800;color:#758094;text-align:right;margin-top:-7px}
 .slide-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px auto 0;width:100%;max-width:720px;color:#cbd5e5;font-size:12px;font-weight:800}
 .slide-dots{display:flex;gap:5px;align-items:center}.slide-dot{width:7px;height:7px;border-radius:50%;background:#52627b;opacity:.6}.slide-dot.active{width:19px;border-radius:8px;background:#ffbf16;opacity:1}
-.refresh-btn{display:block;margin:0 auto 16px;padding:12px 20px;background:linear-gradient(135deg,#ffdf83,#b88624);border:1px solid #fff0bd;color:#07152f;font-size:14px}
-.sample-label{display:table;margin:0 auto 12px;padding:6px 11px;border:1px solid #e6b94e;border-radius:30px;background:rgba(255,191,22,.12);color:#ffda7b;font-size:11px;font-weight:950;letter-spacing:.7px;text-align:center}
 .status{margin-top:14px;padding:12px 14px;border-radius:10px;text-align:center;font-weight:800;display:none}.status.show{display:block;background:#153f28;color:#b9ffd0;border:1px solid #42cf75}.status.error{background:#4a1e25;color:#ffd1d7;border-color:#ff6575}
 .count{color:#dfe5ef;font-size:13px;margin-top:5px}
 .empty{text-align:center;padding:35px 15px;color:#dfe5ef;line-height:1.6}
@@ -61,49 +59,106 @@ button{border:0;border-radius:10px;cursor:pointer;font-weight:900}button:disable
 </style>
 </head>
 <body>
+
 <div class="page">
- <div class="header"><h1 class="title">BIRTHDAY <span>WISHES</span></h1></div>
+
+ <div class="header">
+  <h1 class="title">BIRTHDAY <span>WISHES</span></h1>
+ </div>
+
  <div id="loginCard" class="login-card">
-  <label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="Enter admin email">
-  <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+  <label for="email">Admin Email</label>
+  <input id="email" type="email" autocomplete="username" placeholder="Enter admin email">
+
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+
   <button id="loginBtn" class="login-btn" type="button">LOGIN TO VIEW WISHES</button>
   <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
  </div>
+
  <div id="panel" class="panel">
-  <div class="topbar"><div><h2>Wishes &amp; Celebration Bookings</h2><div id="count" class="count">Connecting...</div></div><button id="logoutBtn" class="logout" type="button">LOGOUT</button></div>
+
+  <div class="topbar">
+   <div>
+    <h2>Wishes &amp; Celebration Bookings</h2>
+    <div id="count" class="count">Connecting...</div>
+   </div>
+   <button id="logoutBtn" class="logout" type="button">LOGOUT</button>
+  </div>
+
   <section class="wish-inspiration" aria-label="Moving birthday wishes">
-   <h3 class="screen-heading">LIVE MOVING WISHES</h3><p class="screen-date" data-current-date></p>
-   <div id="wishActivity" aria-live="polite"><div class="empty">Loading moving wishes...</div></div>
+   <h3 class="screen-heading">LIVE MOVING WISHES</h3>
+   <p class="screen-date" data-current-date></p>
+   <div id="wishActivity" aria-live="polite">
+    <div class="empty">Loading moving wishes...</div>
+   </div>
   </section>
+
   <section id="realBookingsScreen" class="screen">
-   <h3 class="screen-heading">LIVE CELEBRATION BOOKINGS</h3><p class="screen-date" data-current-date></p>
-   <div id="realBookingSlide"><div class="empty">Waiting for celebration bookings...</div></div>
-   <div class="booking-controls"><button id="realPrevious" class="slide-nav-btn" type="button">← PREVIOUS</button><button id="realNext" class="slide-nav-btn" type="button">NEXT →</button></div>
-   <div class="slide-footer"><span id="realSlideNumber">0 / 0</span><div id="realSlideDots" class="slide-dots"></div><span id="realBookingCount">0 bookings</span></div>
+
+   <h3 class="screen-heading">LIVE CELEBRATION BOOKINGS</h3>
+   <p class="screen-date" data-current-date></p>
+
+   <div id="realBookingSlide">
+    <div class="empty">Waiting for celebration bookings...</div>
+   </div>
+
+   <div class="booking-controls">
+    <button id="realPrevious" class="slide-nav-btn" type="button">← PREVIOUS</button>
+    <button id="realNext" class="slide-nav-btn" type="button">NEXT →</button>
+   </div>
+
+   <div class="slide-footer">
+    <span id="realSlideNumber">0 / 0</span>
+    <div id="realSlideDots" class="slide-dots"></div>
+    <span id="realBookingCount">0 bookings</span>
+   </div>
+
   </section>
-  <section id="sampleBookingsScreen" class="screen">
-   <h3 class="screen-heading">WORLDWIDE CELEBRATION EXAMPLES</h3><p class="screen-date" data-current-date></p>
-   <div class="sample-label">SAMPLE BOOKINGS</div>
-   <div class="wish-inspiration" aria-label="Moving birthday wishes"><div class="screen-heading">LIVE MOVING WISHES</div><div id="sampleWishActivity" class="wish-activity-copy" aria-live="polite"><div class="empty">Loading moving wishes...</div></div></div>
-   <button id="refreshSamples" class="refresh-btn" type="button">🎲 RANDOMLY</button>
-   <div id="sampleBookingSlide"></div>
-   <div class="booking-controls"><button id="samplePrevious" class="slide-nav-btn" type="button">← PREVIOUS</button><button id="sampleNext" class="slide-nav-btn" type="button">NEXT →</button></div>
-   <div class="slide-footer"><span id="sampleSlideNumber">1 / 30</span><div id="sampleSlideDots" class="slide-dots"></div><span id="sampleCombinationCount">4M+ possible combinations</span></div>
-  </section>
+
  </div>
 </div>
+
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
 // EXISTING FIREBASE PROJECT AND ADMIN EMAIL/PASSWORD LOGIN: LEFT UNCHANGED.
-const firebaseConfig={apiKey:"AIzaSyDcdd3ZSae1Ddxmpw7pFVNwPNql0cF6C0E",authDomain:"birthday-wishes-960bd.firebaseapp.com",databaseURL:"https://birthday-wishes-960bd-default-rtdb.europe-west1.firebasedatabase.app",projectId:"birthday-wishes-960bd",storageBucket:"birthday-wishes-960bd.firebasestorage.app",messagingSenderId:"61276094940",appId:"1:61276094940:web:5863a7d82caf1628170f19",measurementId:"G-F9HZHJPXRL"};
-const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
-const loginCard=document.getElementById("loginCard"),panel=document.getElementById("panel"),email=document.getElementById("email"),password=document.getElementById("password"),loginBtn=document.getElementById("loginBtn"),logoutBtn=document.getElementById("logoutBtn"),loginStatus=document.getElementById("loginStatus"),count=document.getElementById("count"),wishActivity=document.getElementById("wishActivity");
+
+const firebaseConfig={
+ apiKey:"AIzaSyDcdd3ZSae1Ddxmpw7pFVNwPNql0cF6C0E",
+ authDomain:"birthday-wishes-960bd.firebaseapp.com",
+ databaseURL:"https://birthday-wishes-960bd-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"birthday-wishes-960bd",
+ storageBucket:"birthday-wishes-960bd.firebasestorage.app",
+ messagingSenderId:"61276094940",
+ appId:"1:61276094940:web:5863a7d82caf1628170f19",
+ measurementId:"G-F9HZHJPXRL"
+};
+
+const app=initializeApp(firebaseConfig),
+db=getDatabase(app),
+auth=getAuth(app);
+
+const loginCard=document.getElementById("loginCard"),
+panel=document.getElementById("panel"),
+email=document.getElementById("email"),
+password=document.getElementById("password"),
+loginBtn=document.getElementById("loginBtn"),
+logoutBtn=document.getElementById("logoutBtn"),
+loginStatus=document.getElementById("loginStatus"),
+count=document.getElementById("count"),
+wishActivity=document.getElementById("wishActivity");
+
 const countries=['Nigeria','Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo (Congo-Brazzaville)','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Côte d’Ivoire','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'];
+
 const randomNames=['Amina Bello','Chinedu Okafor','Grace Johnson','Daniel Mensah','Fatima Ibrahim','Michael Smith','Blessing Adeyemi','Samuel Mwangi','Olivia Brown','David Okoro','Maryam Yusuf','James Wilson','Adaeze Nwosu','Kwame Boateng','Sophia Garcia','Emeka Eze','Zainab Musa','Joseph Kimani','Esther Adebayo','Noah Williams','Amara Okoye','Liam Martin','Abigail Cole','Ibrahim Sani','Victoria James','Peter Ofori','Hannah Lee','Tunde Balogun','Mariam Diallo','Benjamin Clark'];
+
 const categories=["6:00 AM — 🎂 Birthday Celebration", "7:00 AM — 💼 Career Celebration", "8:00 AM — 🎓 Academic Achievement", "9:00 AM — 💍 Marriage Celebration", "10:00 AM — 👶 New Baby Celebration", "11:00 AM — 🏆 Recognition Celebration", "12:00 PM — 💰 Business Success Celebration", "1:00 PM — 🏡 Property Celebration", "2:00 PM — 💵 Financial Breakthrough Celebration", "3:00 PM — 🚀 Personal Achievement Celebration", "4:00 PM — 🎵 Creative Achievement Celebration", "5:00 PM — ❤️ Family Celebration", "6:00 PM — 🌍 Leadership Celebration", "7:00 PM — ✈️ International Achievement Celebration", "8:00 PM — 📚 Professional Qualification Celebration", "9:00 PM — 🥇 Sports Victory Celebration", "10:00 PM — 🙏 Personal Victory Celebration", "12:00 AM — 🎉 New Beginning Celebration", "1:00 AM — 🏢 Entrepreneurship Celebration", "2:00 AM — 🌟 Project Achievement Celebration", "3:00 AM — 🤝 Reunion Celebration", "4:00 AM — 🎖️ Promotion Celebration", "5:00 AM — ❤️ Everyday Happiness Celebration", "6:00 AM — 🌿 Health & Wellness Celebration", "7:00 AM — 🌎 Travel & Adventure Celebration"];
+
 const celebrationSubcategories={
 "Birthday Celebration":["Birthday Celebration","Milestone Birthday","First Birthday","Teenage Birthday","18th Birthday","21st Birthday","30th Birthday","40th Birthday","50th Birthday","60th Birthday","70th Birthday","80th Birthday","90th Birthday","100th Birthday","Surprise Birthday","Belated Birthday","Birthday Appreciation"],
 "Career Celebration":["New Job Celebration","First Day at Work","Career Advancement","Career Milestone","Career Anniversary","Work Anniversary","Retirement Celebration","Career Change","Career Comeback","Professional Growth","Outstanding Employee","Employee of the Year"],
@@ -130,62 +185,424 @@ const celebrationSubcategories={
 "Everyday Happiness Celebration":["Love Appreciation","Friendship Appreciation","Thank You Celebration","Special Surprise","Good News Celebration","Life Appreciation","Friendship Anniversary","Relationship Anniversary","Personal Appreciation","Someone Special Celebration","Unexpected Happiness","Just Because Celebration","Congratulations Celebration","Everyday Joy"],
 "Health & Wellness Celebration":["Health Milestone","Wellness Achievement","Fitness Goal Achievement","Personal Best Fitness Record","Healthy Lifestyle Milestone","Wellness Journey Milestone","Wellbeing Achievement"],
 "Travel & Adventure Celebration":["First International Trip","First Solo Trip","World Travel Milestone","Travel Anniversary","Dream Destination Visit","Successful Expedition","Adventure Achievement","Mountain Climbing Achievement","Ocean Adventure","Cross-Country Journey","Study Abroad Journey","Relocation Celebration"]
-}
-const sampleDescriptions=['Celebrating a beautiful new chapter and the joy of making progress.','A proud family moment filled with gratitude, love and happiness.','A dream worked towards for years has finally become reality.','Sharing this special milestone with friends and loved ones.','A fresh beginning and another reason to be thankful today.','Recognising hard work, patience and a wonderful achievement.','Celebrating good news and the people who made the journey special.','A meaningful personal victory worth remembering and celebrating.','Thankful for growth, new opportunities and greater possibilities.','A special moment that brings happiness to the whole family.','Celebrating dedication, courage and a goal finally achieved.','A joyful milestone and a new reason to smile.','A long-awaited opportunity has opened a new door.','Today marks a proud moment after months of effort.','Sending appreciation to everyone who offered support and encouragement.','A wonderful achievement made even better by sharing it.','A new goal has been reached and another dream begins.','Celebrating progress, resilience and the confidence to keep going.','A special occasion filled with hope, laughter and gratitude.','Recognising a meaningful step forward in life and work.','A happy announcement for friends, family and the wider community.','A milestone that deserves a moment of joy and appreciation.','Celebrating the result of commitment, patience and determination.','A positive change has brought fresh excitement and possibilities.','Sharing a moment of success with the people who matter most.','A memorable day and a reason to celebrate together.','Grateful for this achievement and the journey that made it possible.','A new chapter begins with optimism and thankful hearts.','Celebrating an important step towards a bigger dream.','A little good news can make a very big difference.'];
-const randomOptions=[];for(const unit of ['million','billion','trillion'])for(let n=1;n<=9999;n++)randomOptions.push(`${n.toLocaleString("en-US")} ${unit} good things in life`);
-function randomItem(items){return items[Math.floor(Math.random()*items.length)]}
-function timestamp(value){if(value==null)return 0;if(typeof value==="object"&&typeof value.seconds==="number")return value.seconds*1000;const n=Number(value);return Number.isFinite(n)?n:0}
-function localDateText(){return new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}
-function localDateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function updateScreenDates(){document.querySelectorAll("[data-current-date]").forEach(el=>el.textContent=localDateText())}updateScreenDates();setInterval(updateScreenDates,30000);
+};
 
-// FIX: every submitted customer wish is now included, not only numeric sample-style wishes.
+function randomItem(items){
+ return items[Math.floor(Math.random()*items.length)]
+}
+
+function timestamp(value){
+ if(value==null)return 0;
+ if(typeof value==="object"&&typeof value.seconds==="number")return value.seconds*1000;
+ const n=Number(value);
+ return Number.isFinite(n)?n:0
+}
+
+function localDateText(){
+ return new Date().toLocaleDateString(undefined,{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ })
+}
+
+function localDateKey(){
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`
+}
+
+function updateScreenDates(){
+ document.querySelectorAll("[data-current-date]").forEach(el=>el.textContent=localDateText())
+}
+
+updateScreenDates();
+setInterval(updateScreenDates,30000);
+
+
+// DISPLAY ONLY REAL CUSTOMER WISHES.
+// OLD NUMBERED SAMPLE WISHES ARE EXCLUDED.
+
 function renderTicker(realWishes=[],targetId="wishActivity"){
- const target=document.getElementById(targetId);if(!target)return;const cards=[];
- const shuffled=randomOptions.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
- shuffled.slice(0,5).forEach(message=>cards.push({message,country:randomItem(countries)}));
- realWishes.filter(w=>String(w.message||"").trim()).slice(0,30).forEach(w=>cards.push({message:String(w.message||"").trim(),country:String(w.country||randomItem(countries))}));
- if(!cards.length){target.innerHTML='<div class="empty">No moving wishes are available yet.</div>';return}
- target.replaceChildren();const track=document.createElement("div");track.className="wish-track";const groups=[document.createElement("div"),document.createElement("div")];groups.forEach(g=>g.className="wish-track-group");groups[1].setAttribute("aria-hidden","true");
- function makeCard(data){const card=document.createElement("div");card.className="wish-activity-card";const message=document.createElement("div");message.className="wish-activity-text";message.textContent=data.message;const country=document.createElement("div");country.className="wish-activity-country";country.textContent=data.country;card.append(message,country);return card}
- cards.forEach(c=>{groups[0].appendChild(makeCard(c));groups[1].appendChild(makeCard(c))});track.append(...groups);target.replaceChildren(track)
+
+ const target=document.getElementById(targetId);
+ if(!target)return;
+
+ const cards=[];
+
+ const oldWishPattern=/\b\d[\d,]*(?:\.\d+)?\s*(?:million|billion|trillion)\s+good things in life\b/i;
+
+ realWishes
+ .filter(w=>{
+  const message=String(w.message||"").trim();
+  return message&&!oldWishPattern.test(message);
+ })
+ .slice(0,30)
+ .forEach(w=>{
+  cards.push({
+   message:String(w.message||"").trim(),
+   country:String(w.country||randomItem(countries))
+  });
+ });
+
+ if(!cards.length){
+  target.innerHTML='<div class="empty">No moving wishes are available yet.</div>';
+  return;
+ }
+
+ target.replaceChildren();
+
+ const track=document.createElement("div");
+ track.className="wish-track";
+
+ const groups=[
+  document.createElement("div"),
+  document.createElement("div")
+ ];
+
+ groups.forEach(g=>g.className="wish-track-group");
+
+ groups[1].setAttribute("aria-hidden","true");
+
+ function makeCard(data){
+
+  const card=document.createElement("div");
+  card.className="wish-activity-card";
+
+  const message=document.createElement("div");
+  message.className="wish-activity-text";
+  message.textContent=data.message;
+
+  const country=document.createElement("div");
+  country.className="wish-activity-country";
+  country.textContent=data.country;
+
+  card.append(message,country);
+
+  return card;
+ }
+
+ cards.forEach(c=>{
+  groups[0].appendChild(makeCard(c));
+  groups[1].appendChild(makeCard(c));
+ });
+
+ track.append(...groups);
+ target.replaceChildren(track);
 }
-function wordCount(value){return String(value||"").trim()?String(value).trim().split(/\s+/).length:0}
-function formatBookingDate(value){if(!value)return localDateText();const parts=String(value).split("-").map(Number);if(parts.length===3&&parts.every(Number.isFinite))return new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}
-function createField(label,value,className="slide-value"){const wrap=document.createElement("div");wrap.className="slide-field";const title=document.createElement("div");title.className="slide-label";title.textContent=label;const content=document.createElement("div");content.className=className;content.textContent=value;wrap.append(title,content);return wrap}
+
+function wordCount(value){
+ return String(value||"").trim()?String(value).trim().split(/\s+/).length:0
+}
+
+function formatBookingDate(value){
+ if(!value)return localDateText();
+
+ const parts=String(value).split("-").map(Number);
+
+ if(parts.length===3&&parts.every(Number.isFinite)){
+  return new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString(undefined,{
+   weekday:"long",
+   year:"numeric",
+   month:"long",
+   day:"numeric"
+  })
+ }
+
+ const d=new Date(value);
+
+ return Number.isNaN(d.getTime())?String(value):d.toLocaleDateString(undefined,{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ })
+}
+
+function createField(label,value,className="slide-value"){
+
+ const wrap=document.createElement("div");
+ wrap.className="slide-field";
+
+ const title=document.createElement("div");
+ title.className="slide-label";
+ title.textContent=label;
+
+ const content=document.createElement("div");
+ content.className=className;
+ content.textContent=value;
+
+ wrap.append(title,content);
+
+ return wrap;
+}
+
 function makeRealBookingCard(booking){
- const card=document.createElement("article");card.className="slide-card";const date=document.createElement("div");date.className="slide-date";date.textContent=formatBookingDate(booking.announcementDate);card.append(date,createField("Your name",booking.celebrantName||"Name not provided"));
- const category=document.createElement("div");category.className="slide-field";const categoryLabel=document.createElement("div");categoryLabel.className="slide-label";categoryLabel.textContent="SELECT TYPE OF CELEBRATION";const categoryValue=document.createElement("div");categoryValue.className="slide-category";categoryValue.textContent=String(booking.celebrationType||"Celebration type not provided").replace(/^\s*\d{1,2}:\d{2}\s*(?:AM|PM)\s*[—–-]\s*/i,"");category.append(categoryLabel,categoryValue);card.append(category);
- const subcategory=String(booking.celebrationSubcategory||booking.celebrationDetails||"").trim();card.append(createField("CELEBRATION SUBCATEGORY",subcategory||"Not provided","slide-description"));
- const words=document.createElement("div");words.className="word-count";words.textContent=`${wordCount(subcategory)} words`;card.append(words,createField("SELECT YOUR COUNTRY",booking.country||"Country not provided","slide-country"));return card
+
+ const card=document.createElement("article");
+ card.className="slide-card";
+
+ const date=document.createElement("div");
+ date.className="slide-date";
+ date.textContent=formatBookingDate(booking.announcementDate);
+
+ card.append(date,createField("Your name",booking.celebrantName||"Name not provided"));
+
+ const category=document.createElement("div");
+ category.className="slide-field";
+
+ const categoryLabel=document.createElement("div");
+ categoryLabel.className="slide-label";
+ categoryLabel.textContent="SELECT TYPE OF CELEBRATION";
+
+ const categoryValue=document.createElement("div");
+ categoryValue.className="slide-category";
+
+ categoryValue.textContent=String(booking.celebrationType||"Celebration type not provided").replace(/^\s*\d{1,2}:\d{2}\s*(?:AM|PM)\s*[—–-]\s*/i,"");
+
+ category.append(categoryLabel,categoryValue);
+ card.append(category);
+
+ const subcategory=String(booking.celebrationSubcategory||booking.celebrationDetails||"").trim();
+
+ card.append(createField("CELEBRATION SUBCATEGORY",subcategory||"Not provided","slide-description"));
+
+ const words=document.createElement("div");
+ words.className="word-count";
+ words.textContent=`${wordCount(subcategory)} words`;
+
+ card.append(words,createField("SELECT YOUR COUNTRY",booking.country||"Country not provided","slide-country"));
+
+ return card;
 }
+
 let realBookings=[],realSlideIndex=0;
-function renderRealBooking(){const target=document.getElementById("realBookingSlide"),number=document.getElementById("realSlideNumber"),dots=document.getElementById("realSlideDots"),total=document.getElementById("realBookingCount");target.replaceChildren();if(!realBookings.length){target.innerHTML='<div class="empty">No celebration bookings have been received yet. New bookings will appear here automatically.</div>';number.textContent="0 / 0";dots.replaceChildren();total.textContent="0 bookings";return}realSlideIndex=(realSlideIndex+realBookings.length)%realBookings.length;const card=makeRealBookingCard(realBookings[realSlideIndex]);card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","Show next real booking");card.addEventListener("click",nextRealBooking);card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();nextRealBooking()}});target.appendChild(card);number.textContent=`${realSlideIndex+1} / ${realBookings.length}`;total.textContent=`${realBookings.length} ${realBookings.length===1?"booking":"bookings"}`;dots.replaceChildren();const visibleDots=Math.min(realBookings.length,12);for(let i=0;i<visibleDots;i++){const dot=document.createElement("span");dot.className="slide-dot"+(i===realSlideIndex%visibleDots?" active":"");dots.appendChild(dot)}}
-function nextRealBooking(){if(realBookings.length>1){realSlideIndex=(realSlideIndex+1)%realBookings.length;renderRealBooking()}}
-function previousRealBooking(){if(realBookings.length>1){realSlideIndex=(realSlideIndex-1+realBookings.length)%realBookings.length;renderRealBooking()}}
-document.getElementById("realNext").addEventListener("click",nextRealBooking);document.getElementById("realPrevious").addEventListener("click",previousRealBooking);
 
-// SAMPLE BOOKINGS: never written to Firebase; now use the exact main-page categories and their subcategories.
-let sampleBookings=[],sampleSlideIndex=0;
-const totalSubcategories=Object.values(celebrationSubcategories).reduce((total,items)=>total+items.length,0);
-const possibleExampleCombinations=randomNames.length*totalSubcategories*countries.length;
-document.getElementById("sampleCombinationCount").textContent=`${(possibleExampleCombinations/1000000).toFixed(2)}M+ possible combinations`;
-function sampleSignature(booking){return [booking.celebrantName,booking.celebrationType,booking.celebrationSubcategory,booking.celebrationDetails,booking.country].join("|")}
-function sampleHistoryKey(){return `kulzzy_sample_history_${localDateKey()}`}
-function saveSampleHistory(){try{localStorage.setItem(sampleHistoryKey(),JSON.stringify({bookings:sampleBookings,index:sampleSlideIndex}))}catch(error){console.warn("Could not save today's sample history:",error)}}
-function createUnseenSample(){const used=new Set(sampleBookings.map(sampleSignature));for(let attempt=0;attempt<2000;attempt++){const celebrationType=randomItem(categories);const categoryName=celebrationType.replace(/^\s*\d{1,2}:\d{2}\s*(?:AM|PM)\s*[—–-]\s*/i,"").replace(/^[^\p{L}\p{N}]+\s*/u,"").trim();const choices=celebrationSubcategories[categoryName]||[];const subcategory=choices.length?randomItem(choices):randomItem(sampleDescriptions);const booking={announcementDate:localDateKey(),celebrantName:randomItem(randomNames),celebrationType,celebrationSubcategory:subcategory,celebrationDetails:subcategory,country:randomItem(countries)};if(!used.has(sampleSignature(booking)))return booking}return null}
-function renderSampleBooking(){const target=document.getElementById("sampleBookingSlide");target.replaceChildren();if(!sampleBookings.length)return;const card=makeRealBookingCard(sampleBookings[sampleSlideIndex]);card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","Show next random celebration example");card.addEventListener("click",nextSampleBooking);card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();nextSampleBooking()}});target.appendChild(card);document.getElementById("sampleSlideNumber").textContent=`${sampleSlideIndex+1} / ${sampleBookings.length} shown today`;document.getElementById("sampleSlideDots").replaceChildren(...Array.from({length:Math.min(sampleBookings.length,12)},(_,i)=>{const dot=document.createElement("span");dot.className="slide-dot"+(i===sampleSlideIndex%12?" active":"");return dot}))}
-function generateSamples(){const booking=createUnseenSample();if(!booking){document.getElementById("sampleBookingSlide").innerHTML='<div class="empty">All available examples have been shown today. New random examples will be available tomorrow.</div>';return}sampleBookings.push(booking);sampleSlideIndex=sampleBookings.length-1;saveSampleHistory();renderSampleBooking()}
-function nextSampleBooking(){generateSamples()}function previousSampleBooking(){if(sampleSlideIndex>0){sampleSlideIndex--;saveSampleHistory();renderSampleBooking()}}
-function restoreSampleHistory(){try{const saved=JSON.parse(localStorage.getItem(sampleHistoryKey())||"null");if(saved&&Array.isArray(saved.bookings)){sampleBookings=saved.bookings.filter(b=>b&&b.celebrantName&&b.celebrationType&&b.celebrationDetails&&b.country);sampleSlideIndex=Math.max(0,Math.min(Number(saved.index)||0,sampleBookings.length-1))}}catch(error){console.warn("Could not restore today's sample history:",error)}if(!sampleBookings.length)generateSamples();else renderSampleBooking()}
-document.getElementById("sampleNext").addEventListener("click",nextSampleBooking);document.getElementById("samplePrevious").addEventListener("click",previousSampleBooking);document.getElementById("refreshSamples").addEventListener("click",generateSamples);restoreSampleHistory();
+function renderRealBooking(){
 
-function showLoginStatus(message,error=false){loginStatus.textContent=message;loginStatus.className="status show"+(error?" error":"")}
-loginBtn.addEventListener("click",async()=>{const userEmail=email.value.trim(),userPassword=password.value;if(!userEmail||!userPassword){showLoginStatus("Enter your admin email and password.",true);return}loginBtn.disabled=true;loginBtn.textContent="LOGGING IN...";try{await signInWithEmailAndPassword(auth,userEmail,userPassword);loginStatus.className="status"}catch(error){console.error("Admin login error:",error);const code=String(error&&error.code||"");let message="Login failed. Please try again.";if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")message="Login failed: the admin email or password is incorrect. Use the same Firebase admin account as before.";else if(code==="auth/unauthorized-domain")message="Login blocked: this website domain is not authorized in Firebase Authentication.";else if(code==="auth/too-many-requests")message="Login temporarily blocked after too many attempts. Please wait and try again.";else if(code==="auth/network-request-failed")message="Login failed because of a network connection problem. Check your internet and try again.";else if(code==="auth/operation-not-allowed")message="Firebase is blocking admin login because Email/Password sign-in is disabled. Enable Email/Password in Firebase Console → Authentication → Sign-in method.";else if(code)message="Login failed ("+code+"). Check Firebase Authentication settings.";showLoginStatus(message,true)}finally{loginBtn.disabled=false;loginBtn.textContent="LOGIN TO VIEW WISHES"}});
-logoutBtn.addEventListener("click",async()=>{try{await signOut(auth)}catch(error){console.error("Logout error:",error)}});
+ const target=document.getElementById("realBookingSlide");
+ const number=document.getElementById("realSlideNumber");
+ const dots=document.getElementById("realSlideDots");
+ const total=document.getElementById("realBookingCount");
+
+ target.replaceChildren();
+
+ if(!realBookings.length){
+
+  target.innerHTML='<div class="empty">No celebration bookings have been received yet. New bookings will appear here automatically.</div>';
+
+  number.textContent="0 / 0";
+  dots.replaceChildren();
+  total.textContent="0 bookings";
+
+  return;
+ }
+
+ realSlideIndex=(realSlideIndex+realBookings.length)%realBookings.length;
+
+ const card=makeRealBookingCard(realBookings[realSlideIndex]);
+
+ card.setAttribute("role","button");
+ card.setAttribute("tabindex","0");
+ card.setAttribute("aria-label","Show next real booking");
+
+ card.addEventListener("click",nextRealBooking);
+
+ card.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){
+   event.preventDefault();
+   nextRealBooking()
+  }
+ });
+
+ target.appendChild(card);
+
+ number.textContent=`${realSlideIndex+1} / ${realBookings.length}`;
+
+ total.textContent=`${realBookings.length} ${realBookings.length===1?"booking":"bookings"}`;
+
+ dots.replaceChildren();
+
+ const visibleDots=Math.min(realBookings.length,12);
+
+ for(let i=0;i<visibleDots;i++){
+
+  const dot=document.createElement("span");
+
+  dot.className="slide-dot"+(i===realSlideIndex%visibleDots?" active":"");
+
+  dots.appendChild(dot);
+ }
+}
+
+function nextRealBooking(){
+ if(realBookings.length>1){
+  realSlideIndex=(realSlideIndex+1)%realBookings.length;
+  renderRealBooking()
+ }
+}
+
+function previousRealBooking(){
+ if(realBookings.length>1){
+  realSlideIndex=(realSlideIndex-1+realBookings.length)%realBookings.length;
+  renderRealBooking()
+ }
+}
+
+document.getElementById("realNext").addEventListener("click",nextRealBooking);
+document.getElementById("realPrevious").addEventListener("click",previousRealBooking);
+
+
+function showLoginStatus(message,error=false){
+
+ loginStatus.textContent=message;
+
+ loginStatus.className="status show"+(error?" error":"");
+}
+
+loginBtn.addEventListener("click",async()=>{
+
+ const userEmail=email.value.trim();
+ const userPassword=password.value;
+
+ if(!userEmail||!userPassword){
+  showLoginStatus("Enter your admin email and password.",true);
+  return;
+ }
+
+ loginBtn.disabled=true;
+ loginBtn.textContent="LOGGING IN...";
+
+ try{
+
+  await signInWithEmailAndPassword(auth,userEmail,userPassword);
+
+  loginStatus.className="status";
+
+ }catch(error){
+
+  console.error("Admin login error:",error);
+
+  const code=String(error&&error.code||"");
+
+  let message="Login failed. Please try again.";
+
+  if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")
+   message="Login failed: the admin email or password is incorrect. Use the same Firebase admin account as before.";
+
+  else if(code==="auth/unauthorized-domain")
+   message="Login blocked: this website domain is not authorized in Firebase Authentication.";
+
+  else if(code==="auth/too-many-requests")
+   message="Login temporarily blocked after too many attempts. Please wait and try again.";
+
+  else if(code==="auth/network-request-failed")
+   message="Login failed because of a network connection problem. Check your internet and try again.";
+
+  else if(code==="auth/operation-not-allowed")
+   message="Firebase is blocking admin login because Email/Password sign-in is disabled. Enable Email/Password in Firebase Console → Authentication → Sign-in method.";
+
+  else if(code)
+   message="Login failed ("+code+"). Check Firebase Authentication settings.";
+
+  showLoginStatus(message,true);
+
+ }finally{
+
+  loginBtn.disabled=false;
+  loginBtn.textContent="LOGIN TO VIEW WISHES";
+ }
+});
+
+logoutBtn.addEventListener("click",async()=>{
+
+ try{
+  await signOut(auth);
+ }catch(error){
+  console.error("Logout error:",error);
+ }
+});
+
 let unsubscribeWishes=null;
-onAuthStateChanged(auth,user=>{if(user){loginCard.style.display="none";panel.style.display="block";listenForWishes()}else{if(unsubscribeWishes){unsubscribeWishes();unsubscribeWishes=null}loginCard.style.display="block";panel.style.display="none";count.textContent="Login required";wishActivity.replaceChildren();document.getElementById("sampleWishActivity").replaceChildren()}});
-function listenForWishes(){if(unsubscribeWishes)unsubscribeWishes();unsubscribeWishes=onValue(ref(db,"birthdayWishes"),snapshot=>{const data=snapshot.val()||{};const all=Object.entries(data).map(([id,w])=>({id,...w})).sort((a,b)=>timestamp(b.createdAt)-timestamp(a.createdAt));const publicWishes=all.filter(w=>w.requestType!=="liveAnnouncement"&&String(w.message||"").trim());renderTicker(publicWishes);renderTicker(publicWishes,"sampleWishActivity");const currentRealId=realBookings[realSlideIndex]?.id;realBookings=all.filter(w=>w.requestType==="liveAnnouncement").sort((a,b)=>timestamp(b.createdAt)-timestamp(a.createdAt));const preservedIndex=currentRealId?realBookings.findIndex(w=>w.id===currentRealId):-1;realSlideIndex=preservedIndex>=0?preservedIndex:0;count.textContent=`${all.length} total records · ${realBookings.length} celebration bookings`;renderRealBooking()},error=>{console.error("Firebase database read error:",error);wishActivity.innerHTML='<div class="empty">Unable to load moving wishes. Check the Firebase database connection and rules.</div>';document.getElementById("sampleWishActivity").innerHTML='<div class="empty">Unable to load moving wishes. Check the Firebase database connection and rules.</div>';document.getElementById("realBookingSlide").innerHTML='<div class="empty">Unable to load celebration bookings. Check the Firebase database connection and rules.</div>';count.textContent="Database connection error"})}
+
+onAuthStateChanged(auth,user=>{
+
+ if(user){
+
+  loginCard.style.display="none";
+  panel.style.display="block";
+
+  listenForWishes();
+
+ }else{
+
+  if(unsubscribeWishes){
+   unsubscribeWishes();
+   unsubscribeWishes=null;
+  }
+
+  loginCard.style.display="block";
+  panel.style.display="none";
+
+  count.textContent="Login required";
+
+  wishActivity.replaceChildren();
+ }
+});
+
+function listenForWishes(){
+
+ if(unsubscribeWishes)unsubscribeWishes();
+
+ unsubscribeWishes=onValue(
+  ref(db,"birthdayWishes"),
+
+  snapshot=>{
+
+   const data=snapshot.val()||{};
+
+   const all=Object.entries(data)
+    .map(([id,w])=>({id,...w}))
+    .sort((a,b)=>timestamp(b.createdAt)-timestamp(a.createdAt));
+
+   const publicWishes=all.filter(w=>
+    w.requestType!=="liveAnnouncement"&&String(w.message||"").trim()
+   );
+
+   renderTicker(publicWishes);
+
+   const currentRealId=realBookings[realSlideIndex]?.id;
+
+   realBookings=all
+    .filter(w=>w.requestType==="liveAnnouncement")
+    .sort((a,b)=>timestamp(b.createdAt)-timestamp(a.createdAt));
+
+   const preservedIndex=currentRealId
+    ?realBookings.findIndex(w=>w.id===currentRealId)
+    :-1;
+
+   realSlideIndex=preservedIndex>=0?preservedIndex:0;
+
+   count.textContent=`${all.length} total records · ${realBookings.length} celebration bookings`;
+
+   renderRealBooking();
+
+  },
+
+  error=>{
+
+   console.error("Firebase database read error:",error);
+
+   wishActivity.innerHTML='<div class="empty">Unable to load moving wishes. Check the Firebase database connection and rules.</div>';
+
+   document.getElementById("realBookingSlide").innerHTML='<div class="empty">Unable to load celebration bookings. Check the Firebase database connection and rules.</div>';
+
+   count.textContent="Database connection error";
+  }
+ );
+
+}
+
 </script>
 </body>
 </html>
