@@ -822,7 +822,9 @@ announcementForm.addEventListener("submit",async event=>{
    PUBLIC GENUINE BOOKING FEED
    - Reads only liveAnnouncement records.
    - No sample names or fictional bookings.
+   - Existing Firebase bookings remain visible.
    - Newest genuine booking appears first.
+   - Displays celebrant, category, country, date and time.
    - Rotates every six seconds.
 ===================================================== */
 
@@ -918,13 +920,16 @@ function showBooking(index){
     const meta=document.createElement("div");
     meta.className="booking-meta";
 
+    const country=document.createElement("span");
+    country.textContent="COUNTRY: "+item.country;
+
     const date=document.createElement("span");
     date.textContent="DATE: "+item.date;
 
     const time=document.createElement("span");
     time.textContent="TIME: "+item.time;
 
-    meta.append(date,time);
+    meta.append(country,date,time);
     bookingSlide.append(name,category,meta);
 
     bookingSlide.classList.remove("changing");
@@ -986,6 +991,8 @@ function listenForPublicBookings(){
           subcategory:safeText(
             item.celebrationSubcategory||item.celebrationDetails
           ),
+
+          country:safeText(item.country)||"Country not provided",
 
           date:formatBookingDate(item),
           time:formatBookingTime(item),
