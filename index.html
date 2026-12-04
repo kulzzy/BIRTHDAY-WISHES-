@@ -1,217 +1,1061 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07152f">
-<title>Kulzzy Radio | Announce Me Live On-Air</title><style>
+<title>Kulzzy Radio | Announce & Celebrate Live On-Air</title>
+
+<style>
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
-body{
-  min-height:100vh;
-  padding:16px 10px 35px;
-  background:radial-gradient(circle at 50% 0%,rgba(30,55,100,.3),transparent 45%),linear-gradient(135deg,#07152f,#020b1c 70%,#06132b);
-  color:#fff;
+
+html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    width:100%;
+    font-family:Arial,Helvetica,sans-serif;
 }
-.page{width:100%;max-width:900px;margin:auto}
-.brand{text-align:center;margin:0 auto 15px;color:#ffca31;font-size:12px;font-weight:950;letter-spacing:2px}
-.decor{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 12px}
-.decor i{width:42px;height:2px;background:#ffbf16;border-radius:20px}
-.decor b{width:7px;height:7px;background:#ffbf16;border-radius:50%}
+
+body{
+    min-height:100vh;
+    padding:16px 10px 35px;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(30,55,100,.3),transparent 45%),
+        linear-gradient(135deg,#07152f,#020b1c 70%,#06132b);
+    color:#fff;
+}
+
+/* =========================================
+   ANNOUNCEMENT SECTION
+========================================= */
+
+.page{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+}
+
+.brand{
+    text-align:center;
+    margin:0 auto 15px;
+    color:#ffca31;
+    font-size:12px;
+    font-weight:950;
+    letter-spacing:2px;
+}
+
+.decor{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    margin:0 auto 12px;
+}
+
+.decor i{
+    width:42px;
+    height:2px;
+    background:#ffbf16;
+    border-radius:20px;
+}
+
+.decor b{
+    width:7px;
+    height:7px;
+    background:#ffbf16;
+    border-radius:50%;
+}
 
 .announcement-section{
-  margin:0;padding:20px 14px 22px;
-  border:1px solid rgba(255,191,22,.8);
-  border-radius:17px;
-  background:linear-gradient(145deg,#fff,#f0f1f4);
-  box-shadow:0 12px 30px rgba(0,0,0,.32);
+    margin:0;
+    padding:20px 14px 22px;
+    border:1px solid rgba(255,191,22,.8);
+    border-radius:17px;
+    background:linear-gradient(145deg,#fff,#f0f1f4);
+    box-shadow:0 12px 30px rgba(0,0,0,.32);
 }
+
 .announcement-title{
-  margin:0;text-align:center;color:#06152b;
-  font-size:clamp(21px,5.5vw,30px);font-weight:950;line-height:1.15;
+    margin:0;
+    text-align:center;
+    color:#06152b;
+    font-size:clamp(21px,5.5vw,30px);
+    font-weight:950;
+    line-height:1.15;
 }
+
 .announcement-subtitle{
-  margin:8px 0 18px;text-align:center;
-  color:#26364d;font-size:14px;font-weight:800;
+    margin:8px 0 18px;
+    text-align:center;
+    color:#26364d;
+    font-size:14px;
+    font-weight:800;
 }
-.announcement-date-wrap{margin:0 0 13px}
+
+.announcement-date-wrap{
+    margin:0 0 13px;
+}
+
 .announcement-date-wrap label{
-  display:block;margin:0 0 7px;color:#765711;
-  font-size:12px;font-weight:950;letter-spacing:.4px;
+    display:block;
+    margin:0 0 7px;
+    color:#765711;
+    font-size:12px;
+    font-weight:950;
+    letter-spacing:.4px;
 }
+
 .announcement-date-wrap input,
 .announcement-form input,
 .announcement-form select{
-  display:block;width:100%;min-height:49px;padding:12px 13px;
-  border:2px solid #d6b45d;border-radius:10px;
-  background:#07152f;color:#ffdf8a;
-  font:800 15px Arial,Helvetica,sans-serif;outline:none;
+    display:block;
+    width:100%;
+    min-height:49px;
+    padding:12px 13px;
+    border:2px solid #d6b45d;
+    border-radius:10px;
+    background:#07152f;
+    color:#ffdf8a;
+    font:800 15px Arial,Helvetica,sans-serif;
+    outline:none;
 }
-.announcement-date-wrap input{color:#fff}
-.announcement-form{display:grid;gap:11px}
-.announcement-form input::placeholder{color:#e7eaf1;opacity:1}
-.announcement-form select option{background:#07152f;color:#ffca31}
 
-.celebration-picker{position:relative;width:100%;min-width:0;z-index:5}
+.announcement-date-wrap input{
+    color:#fff;
+}
+
+.announcement-form{
+    display:grid;
+    gap:11px;
+}
+
+.announcement-form input::placeholder{
+    color:#e7eaf1;
+    opacity:1;
+}
+
+.announcement-form select option{
+    background:#07152f;
+    color:#ffca31;
+}
+
+.celebration-picker{
+    position:relative;
+    width:100%;
+    min-width:0;
+    z-index:5;
+}
+
 .celebration-picker select{
-  position:absolute!important;width:1px!important;height:1px!important;
-  min-height:1px!important;padding:0!important;margin:0!important;
-  opacity:0!important;pointer-events:none!important;
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    min-height:1px!important;
+    padding:0!important;
+    margin:0!important;
+    opacity:0!important;
+    pointer-events:none!important;
 }
+
 .celebration-picker-trigger{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  width:100%;min-height:49px;padding:12px 13px;
-  border:2px solid #d6b45d;border-radius:10px;
-  background:linear-gradient(135deg,#17243b,#07152f);
-  color:#fff;font:800 15px Arial,Helvetica,sans-serif;
-  text-align:left;cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    width:100%;
+    min-height:49px;
+    padding:12px 13px;
+    border:2px solid #d6b45d;
+    border-radius:10px;
+    background:linear-gradient(135deg,#17243b,#07152f);
+    color:#fff;
+    font:800 15px Arial,Helvetica,sans-serif;
+    text-align:left;
+    cursor:pointer;
 }
-.celebration-picker-trigger:after{content:"⌄";font-size:22px;color:#f5d889}
+
+.celebration-picker-trigger:after{
+    content:"⌄";
+    font-size:22px;
+    color:#f5d889;
+}
+
 .celebration-picker-menu{
-  display:none;position:absolute;top:calc(100% + 7px);
-  left:0;right:0;max-height:min(62vh,430px);
-  overflow-y:auto;padding:8px;gap:7px;
-  border:1px solid #c8a75c;border-radius:13px;
-  background:#07152f;box-shadow:0 14px 32px rgba(0,0,0,.45);
-  z-index:1000;
+    display:none;
+    position:absolute;
+    top:calc(100% + 7px);
+    left:0;
+    right:0;
+    max-height:min(62vh,430px);
+    overflow-y:auto;
+    padding:8px;
+    gap:7px;
+    border:1px solid #c8a75c;
+    border-radius:13px;
+    background:#07152f;
+    box-shadow:0 14px 32px rgba(0,0,0,.45);
+    z-index:1000;
 }
-.celebration-picker.open .celebration-picker-menu{display:grid}
+
+.celebration-picker.open .celebration-picker-menu{
+    display:grid;
+}
+
 .celebration-choice{
-  width:100%;min-height:48px;padding:11px 12px;
-  border:1px solid rgba(255,255,255,.28);border-radius:9px;
-  text-align:left;font:800 14px/1.3 Arial,Helvetica,sans-serif;
-  cursor:pointer;
+    width:100%;
+    min-height:48px;
+    padding:11px 12px;
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:9px;
+    text-align:left;
+    font:800 14px/1.3 Arial,Helvetica,sans-serif;
+    cursor:pointer;
 }
-.celebration-choice[aria-selected="true"]{outline:2px solid #fff;outline-offset:1px}
+
+.celebration-choice[aria-selected="true"]{
+    outline:2px solid #fff;
+    outline-offset:1px;
+}
 
 .subcategory-heading{
-  grid-column:1/-1;margin:3px 0 -3px;padding:12px 13px;
-  border:1px solid rgba(214,180,93,.65);border-radius:11px;
-  background:linear-gradient(120deg,#172b49,#09172d);
-  color:#f5d889;font:900 12px/1.4 Arial,Helvetica,sans-serif;
-  letter-spacing:.55px;text-align:center;
+    grid-column:1/-1;
+    margin:3px 0 -3px;
+    padding:12px 13px;
+    border:1px solid rgba(214,180,93,.65);
+    border-radius:11px;
+    background:linear-gradient(120deg,#172b49,#09172d);
+    color:#f5d889;
+    font:900 12px/1.4 Arial,Helvetica,sans-serif;
+    letter-spacing:.55px;
+    text-align:center;
 }
+
 .subcategory-grid{
-  grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;
-  gap:9px;padding:11px;border:1px solid rgba(214,180,93,.75);
-  border-radius:14px;
-  background:radial-gradient(circle at top left,rgba(214,180,93,.13),transparent 48%),linear-gradient(145deg,#101f38,#061126 75%);
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    padding:11px;
+    border:1px solid rgba(214,180,93,.75);
+    border-radius:14px;
+    background:
+        radial-gradient(circle at top left,rgba(214,180,93,.13),transparent 48%),
+        linear-gradient(145deg,#101f38,#061126 75%);
 }
+
 .subcategory-placeholder{
-  grid-column:1/-1;padding:13px 8px;color:#cbd5e5;
-  font:700 13px/1.5 Arial,Helvetica,sans-serif;text-align:center;
+    grid-column:1/-1;
+    padding:13px 8px;
+    color:#cbd5e5;
+    font:700 13px/1.5 Arial,Helvetica,sans-serif;
+    text-align:center;
 }
+
 .subcategory-choice{
-  min-height:53px;padding:10px 9px;
-  border:1px solid rgba(224,193,119,.55);border-radius:10px;
-  background:linear-gradient(145deg,#263c5b,#101d33 72%);
-  color:#fff4d3;font:800 12px/1.35 Arial,Helvetica,sans-serif;
-  text-align:left;cursor:pointer;
+    min-height:53px;
+    padding:10px 9px;
+    border:1px solid rgba(224,193,119,.55);
+    border-radius:10px;
+    background:linear-gradient(145deg,#263c5b,#101d33 72%);
+    color:#fff4d3;
+    font:800 12px/1.35 Arial,Helvetica,sans-serif;
+    text-align:left;
+    cursor:pointer;
 }
-.subcategory-choice:before{content:"✦";margin-right:7px;color:#f5d889}
+
+.subcategory-choice:before{
+    content:"✦";
+    margin-right:7px;
+    color:#f5d889;
+}
+
 .subcategory-choice[aria-pressed="true"]{
-  border:2px solid #ffd76a;
-  background:linear-gradient(135deg,#8b6b25,#4d3b19);color:#fff;
+    border:2px solid #ffd76a;
+    background:linear-gradient(135deg,#8b6b25,#4d3b19);
+    color:#fff;
 }
+
 .announcement-send{
-  display:block;width:100%;min-height:50px;padding:13px;
-  border:2px solid #ffbf16;border-radius:12px;
-  background:#ffbf16;color:#07152f;
-  font-size:15px;font-weight:950;cursor:pointer;
+    display:block;
+    width:100%;
+    min-height:50px;
+    padding:13px;
+    border:2px solid #ffbf16;
+    border-radius:12px;
+    background:#ffbf16;
+    color:#07152f;
+    font-size:15px;
+    font-weight:950;
+    cursor:pointer;
 }
-.announcement-send:disabled{opacity:.65;cursor:not-allowed}
+
+.announcement-send:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+}
+
 .announcement-status{
-  display:none;margin:12px 0 0;padding:12px;
-  border-radius:10px;text-align:center;font-weight:800;line-height:1.4;
+    display:none;
+    margin:12px 0 0;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:800;
+    line-height:1.4;
 }
-.announcement-status.show{display:block;background:#153f28;color:#b9ffd0;border:1px solid #42cf75}
-.announcement-status.error{background:#4a1e25;color:#ffd1d7;border-color:#ff6575}
+
+.announcement-status.show{
+    display:block;
+    background:#153f28;
+    color:#b9ffd0;
+    border:1px solid #42cf75;
+}
+
+.announcement-status.error{
+    background:#4a1e25;
+    color:#ffd1d7;
+    border-color:#ff6575;
+}
+
+
+/* =========================================
+   THREE PREMIUM MOVING LINES
+========================================= */
+
+.premium-divider{
+    width:100%;
+    max-width:900px;
+    margin:28px auto;
+    padding:0 5px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.premium-line{
+    position:relative;
+    width:100%;
+    height:3px;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.premium-line::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:35%;
+    height:100%;
+    border-radius:20px;
+    animation:premiumTravel 3.5s linear infinite;
+}
+
+.premium-gold{
+    background:linear-gradient(90deg,rgba(216,180,90,.15),rgba(216,180,90,.6),rgba(216,180,90,.15));
+    box-shadow:0 0 9px rgba(216,180,90,.35);
+}
+
+.premium-gold::after{
+    background:linear-gradient(90deg,transparent,#fff0b5,#d8b45a,transparent);
+    box-shadow:0 0 13px #e8c76e;
+}
+
+.premium-silver{
+    background:linear-gradient(90deg,rgba(192,205,220,.15),rgba(230,237,245,.65),rgba(192,205,220,.15));
+    box-shadow:0 0 9px rgba(220,230,240,.3);
+}
+
+.premium-silver::after{
+    animation-delay:-1.1s;
+    background:linear-gradient(90deg,transparent,#fff,#cbd5e1,transparent);
+    box-shadow:0 0 13px #fff;
+}
+
+.premium-blue{
+    background:linear-gradient(90deg,rgba(50,120,220,.15),rgba(70,160,255,.65),rgba(50,120,220,.15));
+    box-shadow:0 0 9px rgba(50,140,255,.35);
+}
+
+.premium-blue::after{
+    animation-delay:-2.2s;
+    background:linear-gradient(90deg,transparent,#b8e0ff,#318bff,transparent);
+    box-shadow:0 0 13px #55aaff;
+}
+
+@keyframes premiumTravel{
+    0%{transform:translateX(-120%)}
+    100%{transform:translateX(350%)}
+}
+
+
+/* =========================================
+   LIVE CALL SECTION
+========================================= */
+
+.call-page{
+    width:100%;
+    max-width:420px;
+    margin:0 auto;
+}
+
+.call-card{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    padding:18px 15px;
+    border:1px solid rgba(216,180,90,.55);
+    border-radius:20px;
+    background:linear-gradient(155deg,rgba(17,42,68,.98),rgba(5,17,32,.99));
+    box-shadow:
+        0 20px 65px rgba(0,0,0,.48),
+        0 0 28px rgba(216,180,90,.09),
+        inset 0 0 30px rgba(255,255,255,.018);
+}
+
+.call-card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:12%;
+    width:76%;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#f5df9a,transparent);
+}
+
+.card-content{
+    position:relative;
+    z-index:1;
+}
+
+.field-label{
+    display:block;
+    color:#f5df9a;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+    margin:0 0 7px;
+}
+
+.country-select,
+.phone-input{
+    display:block;
+    width:100%;
+    min-height:50px;
+    border:1px solid rgba(216,180,90,.35);
+    border-radius:12px;
+    background:#08182a;
+    color:#fff;
+    font-size:16px;
+    outline:none;
+    transition:.2s;
+}
+
+.country-select{
+    padding:0 13px;
+    margin-bottom:13px;
+}
+
+.phone-input{
+    padding:0 16px;
+    letter-spacing:1px;
+}
+
+.country-select:focus,
+.phone-input:focus{
+    border-color:#f5df9a;
+    box-shadow:0 0 0 3px rgba(216,180,90,.10);
+}
+
+.phone-input::placeholder{
+    color:#71839a;
+}
+
+.call-button{
+    width:100%;
+    min-height:54px;
+    margin-top:15px;
+    border:0;
+    border-radius:14px;
+    background:linear-gradient(115deg,#a77a25,#f1d47d,#c49a43);
+    color:#101a27;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:2px;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(216,180,90,.2);
+    transition:transform .2s,filter .2s;
+}
+
+.call-button:active{
+    transform:scale(.98);
+}
+
+.call-button:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.status-screen{
+    display:none;
+    text-align:center;
+}
+
+.status-icon{
+    width:92px;
+    height:92px;
+    margin:5px auto 22px;
+    border:1px solid rgba(216,180,90,.55);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:39px;
+    background:rgba(216,180,90,.08);
+    box-shadow:0 0 30px rgba(216,180,90,.10);
+}
+
+.status-title{
+    color:#f5df9a;
+    font-size:23px;
+    font-weight:900;
+    line-height:1.3;
+    margin-bottom:12px;
+}
+
+.status-text{
+    color:#c1ccda;
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:22px;
+}
+
+.phone-display{
+    display:inline-block;
+    color:#f5df9a;
+    font-weight:bold;
+    letter-spacing:1px;
+    background:rgba(216,180,90,.08);
+    border:1px solid rgba(216,180,90,.22);
+    border-radius:9px;
+    padding:10px 15px;
+    margin-bottom:22px;
+    overflow-wrap:anywhere;
+}
+
+.pulse{
+    width:12px;
+    height:12px;
+    display:inline-block;
+    background:#27d99a;
+    border-radius:50%;
+    margin-right:8px;
+    box-shadow:0 0 0 0 rgba(39,217,154,.6);
+    animation:pulse 1.7s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(39,217,154,.6)}
+    70%{box-shadow:0 0 0 12px rgba(39,217,154,0)}
+    100%{box-shadow:0 0 0 0 rgba(39,217,154,0)}
+}
+
+.live-button{
+    width:100%;
+    min-height:58px;
+    border:1px solid #f5df9a;
+    border-radius:13px;
+    background:linear-gradient(110deg,#a77a25,#f1d47d,#c49a43);
+    color:#101a27;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:1px;
+    cursor:pointer;
+}
+
+.live-button:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.mute-button{
+    width:100%;
+    min-height:52px;
+    margin-top:13px;
+    border:1px solid rgba(216,180,90,.45);
+    border-radius:12px;
+    background:#102943;
+    color:#fff;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.mute-button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.message{
+    display:none;
+    margin-top:17px;
+    padding:12px;
+    border-radius:10px;
+    font-size:13px;
+    line-height:1.5;
+    text-align:center;
+}
+
+.message.error{
+    display:block;
+    color:#ffd2d2;
+    background:rgba(255,70,70,.10);
+    border:1px solid rgba(255,90,90,.3);
+}
+
+.message.success{
+    display:block;
+    color:#c5ffe8;
+    background:rgba(39,217,154,.09);
+    border:1px solid rgba(39,217,154,.3);
+}
+
+.hidden{
+    display:none!important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media(min-width:620px){
-  body{padding:25px 18px 45px}
-  .announcement-section{padding:24px}
-  .announcement-form{grid-template-columns:1fr 1fr}
-  .announcement-send{grid-column:1/-1;max-width:360px;justify-self:center}
+    body{
+        padding:25px 18px 45px;
+    }
+
+    .announcement-section{
+        padding:24px;
+    }
+
+    .announcement-form{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .announcement-send{
+        grid-column:1/-1;
+        max-width:360px;
+        justify-self:center;
+    }
 }
-@media(max-width:380px){.subcategory-grid{grid-template-columns:1fr}}
-</style></head><body>
-<div class="page"><div class="brand">KULZZY RADIO NETWORK · CELEBRATING LIVES EVERYDAY</div>
-<div class="decor"><i></i><b></b><i></i></div><section class="announcement-section" aria-labelledby="announcementTitle">  <h2 id="announcementTitle" class="announcement-title">ANNOUNCE ME LIVE ON-AIR</h2>
-  <p class="announcement-subtitle">( Free Celebration Announcements )</p>  <div class="announcement-date-wrap">
-    <label for="announcementDate">ANNOUNCEMENT DATE (AUTOMATIC)</label>
-    <input id="announcementDate" name="announcementDate" type="text" readonly aria-readonly="true">
-  </div>  <form id="announcementForm" class="announcement-form"><input id="celebrantName" name="celebrantName"
-  type="text" maxlength="100" placeholder="Your name"
-  aria-label="Your name" required>
 
-<select id="celebrationType" name="celebrationType"
-  aria-label="Type of celebration" required>
-  <option value="" selected disabled>SELECT TYPE OF CELEBRATION</option>
-  <option value="6:00 AM — 🎂 Birthday Celebration">🎂 Birthday Celebration</option>
-  <option value="7:00 AM — 💼 Career Celebration">💼 Career Celebration</option>
-  <option value="8:00 AM — 🎓 Academic Achievement">🎓 Academic Achievement</option>
-  <option value="9:00 AM — 💍 Marriage Celebration">💍 Marriage Celebration</option>
-  <option value="10:00 AM — 👶 New Baby Celebration">👶 New Baby Celebration</option>
-  <option value="11:00 AM — 🏆 Recognition Celebration">🏆 Recognition Celebration</option>
-  <option value="12:00 PM — 💰 Business Success Celebration">💰 Business Success Celebration</option>
-  <option value="1:00 PM — 🏡 Property Celebration">🏡 Property Celebration</option>
-  <option value="2:00 PM — 💵 Financial Breakthrough Celebration">💵 Financial Breakthrough Celebration</option>
-  <option value="3:00 PM — 🚀 Personal Achievement Celebration">🚀 Personal Achievement Celebration</option>
-  <option value="4:00 PM — 🎵 Creative Achievement Celebration">🎵 Creative Achievement Celebration</option>
-  <option value="5:00 PM — ❤️ Family Celebration">❤️ Family Celebration</option>
-  <option value="6:00 PM — 🌍 Leadership Celebration">🌍 Leadership Celebration</option>
-  <option value="7:00 PM — ✈️ International Achievement Celebration">✈️ International Achievement Celebration</option>
-  <option value="8:00 PM — 📚 Professional Qualification Celebration">📚 Professional Qualification Celebration</option>
-  <option value="9:00 PM — 🥇 Sports Victory Celebration">🥇 Sports Victory Celebration</option>
-  <option value="10:00 PM — 🙏 Personal Victory Celebration">🙏 Personal Victory Celebration</option>
-  <option value="12:00 AM — 🎉 New Beginning Celebration">🎉 New Beginning Celebration</option>
-  <option value="1:00 AM — 🏢 Entrepreneurship Celebration">🏢 Entrepreneurship Celebration</option>
-  <option value="2:00 AM — 🌟 Project Achievement Celebration">🌟 Project Achievement Celebration</option>
-  <option value="3:00 AM — 🤝 Reunion Celebration">🤝 Reunion Celebration</option>
-  <option value="4:00 AM — 🎖️ Promotion Celebration">🎖️ Promotion Celebration</option>
-  <option value="5:00 AM — ❤️ Everyday Happiness Celebration">❤️ Everyday Happiness Celebration</option>
-  <option value="6:00 AM — 🌿 Health & Wellness Celebration">❤️ Health &amp; Wellness Celebration</option>
-  <option value="7:00 AM — 🌎 Travel & Adventure Celebration">🌎 Travel &amp; Adventure Celebration</option>
-</select>
+@media(max-width:420px){
+    .call-card{
+        padding:16px 13px;
+        border-radius:18px;
+    }
 
-<div class="subcategory-heading" id="subcategoryHeading">
-  SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES
+    .call-button{
+        min-height:53px;
+    }
+}
+
+@media(max-width:380px){
+    .subcategory-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     ANNOUNCE ME LIVE ON-AIR
+========================================= -->
+
+<div class="page">
+
+    <div class="brand">
+        KULZZY RADIO NETWORK · CELEBRATING LIVES EVERYDAY
+    </div>
+
+    <div class="decor">
+        <i></i><b></b><i></i>
+    </div>
+
+    <section class="announcement-section" aria-labelledby="announcementTitle">
+
+        <h2 id="announcementTitle" class="announcement-title">
+            ANNOUNCE ME LIVE ON-AIR
+        </h2>
+
+        <p class="announcement-subtitle">
+            ( Free Celebration Announcements )
+        </p>
+
+        <div class="announcement-date-wrap">
+            <label for="announcementDate">ANNOUNCEMENT DATE (AUTOMATIC)</label>
+            <input id="announcementDate" name="announcementDate" type="text" readonly aria-readonly="true">
+        </div>
+
+        <form id="announcementForm" class="announcement-form">
+
+            <input
+                id="celebrantName"
+                name="celebrantName"
+                type="text"
+                maxlength="100"
+                placeholder="Your name"
+                aria-label="Your name"
+                required
+            >
+
+            <select id="celebrationType" name="celebrationType" aria-label="Type of celebration" required>
+                <option value="" selected disabled>SELECT TYPE OF CELEBRATION</option>
+                <option value="6:00 AM — 🎂 Birthday Celebration">🎂 Birthday Celebration</option>
+                <option value="7:00 AM — 💼 Career Celebration">💼 Career Celebration</option>
+                <option value="8:00 AM — 🎓 Academic Achievement">🎓 Academic Achievement</option>
+                <option value="9:00 AM — 💍 Marriage Celebration">💍 Marriage Celebration</option>
+                <option value="10:00 AM — 👶 New Baby Celebration">👶 New Baby Celebration</option>
+                <option value="11:00 AM — 🏆 Recognition Celebration">🏆 Recognition Celebration</option>
+                <option value="12:00 PM — 💰 Business Success Celebration">💰 Business Success Celebration</option>
+                <option value="1:00 PM — 🏡 Property Celebration">🏡 Property Celebration</option>
+                <option value="2:00 PM — 💵 Financial Breakthrough Celebration">💵 Financial Breakthrough Celebration</option>
+                <option value="3:00 PM — 🚀 Personal Achievement Celebration">🚀 Personal Achievement Celebration</option>
+                <option value="4:00 PM — 🎵 Creative Achievement Celebration">🎵 Creative Achievement Celebration</option>
+                <option value="5:00 PM — ❤️ Family Celebration">❤️ Family Celebration</option>
+                <option value="6:00 PM — 🌍 Leadership Celebration">🌍 Leadership Celebration</option>
+                <option value="7:00 PM — ✈️ International Achievement Celebration">✈️ International Achievement Celebration</option>
+                <option value="8:00 PM — 📚 Professional Qualification Celebration">📚 Professional Qualification Celebration</option>
+                <option value="9:00 PM — 🥇 Sports Victory Celebration">🥇 Sports Victory Celebration</option>
+                <option value="10:00 PM — 🙏 Personal Victory Celebration">🙏 Personal Victory Celebration</option>
+                <option value="12:00 AM — 🎉 New Beginning Celebration">🎉 New Beginning Celebration</option>
+                <option value="1:00 AM — 🏢 Entrepreneurship Celebration">🏢 Entrepreneurship Celebration</option>
+                <option value="2:00 AM — 🌟 Project Achievement Celebration">🌟 Project Achievement Celebration</option>
+                <option value="3:00 AM — 🤝 Reunion Celebration">🤝 Reunion Celebration</option>
+                <option value="4:00 AM — 🎖️ Promotion Celebration">🎖️ Promotion Celebration</option>
+                <option value="5:00 AM — ❤️ Everyday Happiness Celebration">❤️ Everyday Happiness Celebration</option>
+                <option value="6:00 AM — 🌿 Health & Wellness Celebration">❤️ Health &amp; Wellness Celebration</option>
+                <option value="7:00 AM — 🌎 Travel & Adventure Celebration">🌎 Travel &amp; Adventure Celebration</option>
+            </select>
+
+            <div class="subcategory-heading" id="subcategoryHeading">
+                SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES
+            </div>
+
+            <div id="subcategoryGrid" class="subcategory-grid" role="group" aria-label="Celebration subcategories">
+                <div class="subcategory-placeholder">
+                    Your subcategories will appear here.
+                </div>
+            </div>
+
+            <input type="hidden" id="celebrationSubcategory" name="celebrationSubcategory" value="">
+
+            <select id="announcementCountry" name="country" aria-label="Select your country" required>
+                <option value="" selected disabled>SELECT YOUR COUNTRY</option>
+            </select>
+
+            <button id="announcementSend" class="announcement-send" type="submit">
+                SUBMIT FREE ANNOUNCEMENT
+            </button>
+
+        </form>
+
+        <div id="announcementStatus" class="announcement-status" role="status" aria-live="polite"></div>
+
+    </section>
+
 </div>
 
-<div id="subcategoryGrid" class="subcategory-grid" role="group"
-  aria-label="Celebration subcategories">
-  <div class="subcategory-placeholder">Your subcategories will appear here.</div>
+
+<!-- =========================================
+     THREE MOVING PREMIUM COLOUR LINES
+========================================= -->
+
+<div class="premium-divider" aria-hidden="true">
+    <div class="premium-line premium-gold"></div>
+    <div class="premium-line premium-silver"></div>
+    <div class="premium-line premium-blue"></div>
 </div>
 
-<input type="hidden" id="celebrationSubcategory"
-  name="celebrationSubcategory" value="">
 
-<select id="announcementCountry" name="country"
-  aria-label="Select your country" required>
-  <option value="" selected disabled>SELECT YOUR COUNTRY</option>
-</select>
+<!-- =========================================
+     CELEBRATE YOURSELF LIVE ON-AIR
+========================================= -->
 
-<button id="announcementSend" class="announcement-send" type="submit">
-  SUBMIT FREE ANNOUNCEMENT
-</button>
+<main class="call-page">
 
-  </form>  <div id="announcementStatus" class="announcement-status"
-    role="status" aria-live="polite"></div>
-</section></div><script type="module">
+<section class="call-card">
+<div class="card-content">
+
+    <div id="joinArea">
+
+        <label class="field-label" for="countryCode">
+            SELECT YOUR COUNTRY
+        </label>
+
+        <select id="countryCode" class="country-select">
+            <option value="+234">🇳🇬 Nigeria (+234)</option>
+            <option value="+1">🇺🇸 United States / Canada (+1)</option>
+            <option value="+44">🇬🇧 United Kingdom (+44)</option>
+            <option value="+233">🇬🇭 Ghana (+233)</option>
+            <option value="+27">🇿🇦 South Africa (+27)</option>
+            <option value="+254">🇰🇪 Kenya (+254)</option>
+            <option value="+256">🇺🇬 Uganda (+256)</option>
+            <option value="+255">🇹🇿 Tanzania (+255)</option>
+            <option value="+237">🇨🇲 Cameroon (+237)</option>
+            <option value="+225">🇨🇮 Côte d’Ivoire (+225)</option>
+            <option value="+221">🇸🇳 Senegal (+221)</option>
+            <option value="+212">🇲🇦 Morocco (+212)</option>
+            <option value="+20">🇪🇬 Egypt (+20)</option>
+            <option value="+971">🇦🇪 UAE (+971)</option>
+            <option value="+966">🇸🇦 Saudi Arabia (+966)</option>
+            <option value="+974">🇶🇦 Qatar (+974)</option>
+            <option value="+965">🇰🇼 Kuwait (+965)</option>
+            <option value="+973">🇧🇭 Bahrain (+973)</option>
+            <option value="+968">🇴🇲 Oman (+968)</option>
+            <option value="+91">🇮🇳 India (+91)</option>
+            <option value="+92">🇵🇰 Pakistan (+92)</option>
+            <option value="+880">🇧🇩 Bangladesh (+880)</option>
+            <option value="+94">🇱🇰 Sri Lanka (+94)</option>
+            <option value="+977">🇳🇵 Nepal (+977)</option>
+            <option value="+86">🇨🇳 China (+86)</option>
+            <option value="+852">🇭🇰 Hong Kong (+852)</option>
+            <option value="+81">🇯🇵 Japan (+81)</option>
+            <option value="+82">🇰🇷 South Korea (+82)</option>
+            <option value="+65">🇸🇬 Singapore (+65)</option>
+            <option value="+60">🇲🇾 Malaysia (+60)</option>
+            <option value="+62">🇮🇩 Indonesia (+62)</option>
+            <option value="+63">🇵🇭 Philippines (+63)</option>
+            <option value="+66">🇹🇭 Thailand (+66)</option>
+            <option value="+84">🇻🇳 Vietnam (+84)</option>
+            <option value="+61">🇦🇺 Australia (+61)</option>
+            <option value="+64">🇳🇿 New Zealand (+64)</option>
+            <option value="+33">🇫🇷 France (+33)</option>
+            <option value="+49">🇩🇪 Germany (+49)</option>
+            <option value="+39">🇮🇹 Italy (+39)</option>
+            <option value="+34">🇪🇸 Spain (+34)</option>
+            <option value="+351">🇵🇹 Portugal (+351)</option>
+            <option value="+31">🇳🇱 Netherlands (+31)</option>
+            <option value="+32">🇧🇪 Belgium (+32)</option>
+            <option value="+41">🇨🇭 Switzerland (+41)</option>
+            <option value="+43">🇦🇹 Austria (+43)</option>
+            <option value="+46">🇸🇪 Sweden (+46)</option>
+            <option value="+47">🇳🇴 Norway (+47)</option>
+            <option value="+45">🇩🇰 Denmark (+45)</option>
+            <option value="+358">🇫🇮 Finland (+358)</option>
+            <option value="+353">🇮🇪 Ireland (+353)</option>
+            <option value="+48">🇵🇱 Poland (+48)</option>
+            <option value="+30">🇬🇷 Greece (+30)</option>
+            <option value="+90">🇹🇷 Türkiye (+90)</option>
+            <option value="+7">🇷🇺 Russia (+7)</option>
+            <option value="+380">🇺🇦 Ukraine (+380)</option>
+            <option value="+40">🇷🇴 Romania (+40)</option>
+            <option value="+420">🇨🇿 Czechia (+420)</option>
+            <option value="+36">🇭🇺 Hungary (+36)</option>
+            <option value="+385">🇭🇷 Croatia (+385)</option>
+            <option value="+381">🇷🇸 Serbia (+381)</option>
+            <option value="+52">🇲🇽 Mexico (+52)</option>
+            <option value="+55">🇧🇷 Brazil (+55)</option>
+            <option value="+54">🇦🇷 Argentina (+54)</option>
+            <option value="+56">🇨🇱 Chile (+56)</option>
+            <option value="+57">🇨🇴 Colombia (+57)</option>
+            <option value="+51">🇵🇪 Peru (+51)</option>
+            <option value="+58">🇻🇪 Venezuela (+58)</option>
+            <option value="+593">🇪🇨 Ecuador (+593)</option>
+            <option value="+507">🇵🇦 Panama (+507)</option>
+            <option value="+506">🇨🇷 Costa Rica (+506)</option>
+            <option value="+502">🇬🇹 Guatemala (+502)</option>
+            <option value="+1">🇯🇲 Jamaica (+1)</option>
+            <option value="+1">🇧🇸 Bahamas (+1)</option>
+            <option value="+1">🇧🇧 Barbados (+1)</option>
+            <option value="+1">🇹🇹 Trinidad and Tobago (+1)</option>
+            <option value="+352">🇱🇺 Luxembourg (+352)</option>
+            <option value="+354">🇮🇸 Iceland (+354)</option>
+            <option value="+357">🇨🇾 Cyprus (+357)</option>
+            <option value="+372">🇪🇪 Estonia (+372)</option>
+            <option value="+371">🇱🇻 Latvia (+371)</option>
+            <option value="+370">🇱🇹 Lithuania (+370)</option>
+            <option value="+421">🇸🇰 Slovakia (+421)</option>
+            <option value="+386">🇸🇮 Slovenia (+386)</option>
+            <option value="+373">🇲🇩 Moldova (+373)</option>
+            <option value="+995">🇬🇪 Georgia (+995)</option>
+            <option value="+994">🇦🇿 Azerbaijan (+994)</option>
+            <option value="+374">🇦🇲 Armenia (+374)</option>
+            <option value="+998">🇺🇿 Uzbekistan (+998)</option>
+            <option value="+960">🇲🇻 Maldives (+960)</option>
+            <option value="+855">🇰🇭 Cambodia (+855)</option>
+            <option value="+856">🇱🇦 Laos (+856)</option>
+            <option value="+95">🇲🇲 Myanmar (+95)</option>
+            <option value="+673">🇧🇳 Brunei (+673)</option>
+            <option value="+977">🇳🇵 Nepal (+977)</option>
+            <option value="+251">🇪🇹 Ethiopia (+251)</option>
+            <option value="+250">🇷🇼 Rwanda (+250)</option>
+            <option value="+260">🇿🇲 Zambia (+260)</option>
+            <option value="+263">🇿🇼 Zimbabwe (+263)</option>
+            <option value="+267">🇧🇼 Botswana (+267)</option>
+            <option value="+264">🇳🇦 Namibia (+264)</option>
+            <option value="+258">🇲🇿 Mozambique (+258)</option>
+            <option value="+244">🇦🇴 Angola (+244)</option>
+            <option value="+243">🇨🇩 DR Congo (+243)</option>
+            <option value="+242">🇨🇬 Republic of Congo (+242)</option>
+            <option value="+228">🇹🇬 Togo (+228)</option>
+            <option value="+229">🇧🇯 Benin (+229)</option>
+            <option value="+226">🇧🇫 Burkina Faso (+226)</option>
+            <option value="+224">🇬🇳 Guinea (+224)</option>
+            <option value="+220">🇬🇲 Gambia (+220)</option>
+            <option value="+232">🇸🇱 Sierra Leone (+232)</option>
+            <option value="+231">🇱🇷 Liberia (+231)</option>
+            <option value="+227">🇳🇪 Niger (+227)</option>
+            <option value="+235">🇹🇩 Chad (+235)</option>
+            <option value="+236">🇨🇫 Central African Republic (+236)</option>
+            <option value="+241">🇬🇦 Gabon (+241)</option>
+            <option value="+240">🇬🇶 Equatorial Guinea (+240)</option>
+            <option value="+239">🇸🇹 São Tomé and Príncipe (+239)</option>
+            <option value="+238">🇨🇻 Cabo Verde (+238)</option>
+            <option value="+252">🇸🇴 Somalia (+252)</option>
+            <option value="+253">🇩🇯 Djibouti (+253)</option>
+            <option value="+257">🇧🇮 Burundi (+257)</option>
+            <option value="+266">🇱🇸 Lesotho (+266)</option>
+            <option value="+268">🇸🇿 Eswatini (+268)</option>
+            <option value="+269">🇰🇲 Comoros (+269)</option>
+            <option value="+230">🇲🇺 Mauritius (+230)</option>
+            <option value="+261">🇲🇬 Madagascar (+261)</option>
+            <option value="+248">🇸🇨 Seychelles (+248)</option>
+            <option value="+218">🇱🇾 Libya (+218)</option>
+            <option value="+216">🇹🇳 Tunisia (+216)</option>
+            <option value="+213">🇩🇿 Algeria (+213)</option>
+            <option value="+249">🇸🇩 Sudan (+249)</option>
+            <option value="+211">🇸🇸 South Sudan (+211)</option>
+            <option value="+967">🇾🇪 Yemen (+967)</option>
+            <option value="+962">🇯🇴 Jordan (+962)</option>
+            <option value="+961">🇱🇧 Lebanon (+961)</option>
+            <option value="+963">🇸🇾 Syria (+963)</option>
+            <option value="+964">🇮🇶 Iraq (+964)</option>
+            <option value="+98">🇮🇷 Iran (+98)</option>
+            <option value="+972">🇮🇱 Israel (+972)</option>
+            <option value="+93">🇦🇫 Afghanistan (+93)</option>
+            <option value="+975">🇧🇹 Bhutan (+975)</option>
+            <option value="+679">🇫🇯 Fiji (+679)</option>
+            <option value="+675">🇵🇬 Papua New Guinea (+675)</option>
+            <option value="+685">🇼🇸 Samoa (+685)</option>
+            <option value="+676">🇹🇴 Tonga (+676)</option>
+            <option value="+678">🇻🇺 Vanuatu (+678)</option>
+            <option value="+677">🇸🇧 Solomon Islands (+677)</option>
+            <option value="+686">🇰🇮 Kiribati (+686)</option>
+            <option value="+691">🇫🇲 Micronesia (+691)</option>
+            <option value="+692">🇲🇭 Marshall Islands (+692)</option>
+            <option value="+680">🇵🇼 Palau (+680)</option>
+        </select>
+
+        <label class="field-label" for="phoneNumber">
+            YOUR PHONE NUMBER
+        </label>
+
+        <input
+            id="phoneNumber"
+            class="phone-input"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel-national"
+            placeholder="Enter your phone number"
+            maxlength="25"
+        >
+
+        <button id="callNowButton" class="call-button" type="button">
+            CALL NOW
+        </button>
+
+        <div id="formMessage" class="message"></div>
+
+    </div>
+
+
+    <div id="waitingScreen" class="status-screen">
+
+        <div class="status-icon">☎️</div>
+
+        <h2 class="status-title">YOUR CALL REQUEST HAS BEEN RECEIVED</h2>
+
+        <p class="status-text">
+            Please stay connected. The Kulzzy Radio studio has received your
+            request. Our team will invite you to speak live on-air.
+        </p>
+
+        <div class="phone-display" id="waitingPhone"></div>
+
+        <p class="status-text">
+            <span class="pulse"></span>
+            Waiting for studio approval...
+        </p>
+
+    </div>
+
+
+    <div id="liveScreen" class="status-screen">
+
+        <div class="status-icon">🎙️</div>
+
+        <h2 class="status-title" id="liveTitle">YOU ARE INVITED LIVE ON-AIR!</h2>
+
+        <p class="status-text" id="liveDescription">
+            The studio has approved your request. When you are ready,
+            press the button below to activate your microphone.
+        </p>
+
+        <div class="phone-display" id="livePhone"></div>
+
+        <button id="playLiveButton" class="live-button" type="button">
+            PLAY LIVE AUDIO
+        </button>
+
+        <button id="muteButton" class="mute-button hidden" type="button">
+            MUTE MICROPHONE
+        </button>
+
+        <div id="liveMessage" class="message"></div>
+
+    </div>
+
+
+    <div id="disconnectedScreen" class="status-screen">
+
+        <div class="status-icon">📴</div>
+
+        <h2 class="status-title">CALL SESSION ENDED</h2>
+
+        <p class="status-text">
+            Your live call session has ended. Thank you for celebrating
+            with Kulzzy Radio.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+
+<!-- =========================================
+     ANNOUNCEMENT FIREBASE AND FORM SCRIPT
+========================================= -->
+
+<script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
 import {
-  getDatabase,ref,push,serverTimestamp
+    getDatabase,ref,push,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
 
 import {
-  getAuth,signInAnonymously
+    getAuth,signInAnonymously
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
-
-/* =====================================================
-   EXISTING KULZZY FIREBASE PROJECT
-===================================================== */
 
 const firebaseConfig={
   apiKey:"AIzaSyDcdd3ZSae1Ddxmpw7pFVNwPNql0cF6C0E",
@@ -224,14 +1068,20 @@ const firebaseConfig={
   measurementId:"G-F9HZHJPXRL"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const auth=getAuth(app);
+
+/*
+  A separate named Firebase app prevents conflict with
+  the default Firebase app imported by ./js/firebase.js.
+*/
+
+const announcementApp=initializeApp(firebaseConfig,"kulzzyAnnouncementApp");
+const db=getDatabase(announcementApp);
+const auth=getAuth(announcementApp);
 
 
-/* =====================================================
+/* =========================================
    COUNTRY SELECTOR
-===================================================== */
+========================================= */
 
 const countries = [
 "Nigeria","Kosovo","Afghanistan","Albania","Algeria","American Samoa",
@@ -283,60 +1133,60 @@ const countries = [
 const announcementCountry=document.getElementById("announcementCountry");
 
 countries.forEach(name=>{
-  const option=document.createElement("option");
-  option.value=name;
-  option.textContent=name;
-  announcementCountry.appendChild(option);
+    const option=document.createElement("option");
+    option.value=name;
+    option.textContent=name;
+    announcementCountry.appendChild(option);
 });
 
 
-/* =====================================================
+/* =========================================
    AUTOMATIC ANNOUNCEMENT DATE
-===================================================== */
+========================================= */
 
 const announcementDate=document.getElementById("announcementDate");
 
 function localDateKey(date=new Date()){
-  const year=date.getFullYear();
-  const month=String(date.getMonth()+1).padStart(2,"0");
-  const day=String(date.getDate()).padStart(2,"0");
-  return `${year}-${month}-${day}`;
+    const year=date.getFullYear();
+    const month=String(date.getMonth()+1).padStart(2,"0");
+    const day=String(date.getDate()).padStart(2,"0");
+    return `${year}-${month}-${day}`;
 }
 
 function updateAnnouncementDate(){
-  const now=new Date();
+    const now=new Date();
 
-  announcementDate.value=now.toLocaleDateString(undefined,{
-    weekday:"long",
-    year:"numeric",
-    month:"long",
-    day:"numeric"
-  });
+    announcementDate.value=now.toLocaleDateString(undefined,{
+        weekday:"long",
+        year:"numeric",
+        month:"long",
+        day:"numeric"
+    });
 
-  announcementDate.dataset.date=localDateKey(now);
+    announcementDate.dataset.date=localDateKey(now);
 }
 
 updateAnnouncementDate();
 setInterval(updateAnnouncementDate,60000);
 
 
-/* =====================================================
+/* =========================================
    FORM STATUS
-===================================================== */
+========================================= */
 
 const announcementForm=document.getElementById("announcementForm");
 const announcementStatus=document.getElementById("announcementStatus");
 const announcementSend=document.getElementById("announcementSend");
 
 function showAnnouncementStatus(message,error=false){
-  announcementStatus.textContent=message;
-  announcementStatus.className="announcement-status show"+(error?" error":"");
+    announcementStatus.textContent=message;
+    announcementStatus.className="announcement-status show"+(error?" error":"");
 }
 
 
-/* =====================================================
-   CELEBRATION CATEGORIES AND SUBCATEGORIES
-===================================================== */
+/* =========================================
+   CELEBRATION CATEGORIES
+========================================= */
 
 const celebrationSelect=document.getElementById("celebrationType");
 const subcategoryGrid=document.getElementById("subcategoryGrid");
@@ -540,9 +1390,9 @@ const celebrationSubcategories={
 };
 
 
-/* =====================================================
+/* =========================================
    CUSTOM MAIN CATEGORY PICKER
-===================================================== */
+========================================= */
 
 const celebrationPalette=[
 ["#8A6A16","#FFF4C2"],["#596575","#FFFFFF"],
@@ -581,165 +1431,839 @@ picker.appendChild(pickerMenu);
 const categoryOptions=Array.from(celebrationSelect.options).filter(option=>option.value);
 
 categoryOptions.forEach((option,index)=>{
-  const choice=document.createElement("button");
-  choice.type="button";
-  choice.className="celebration-choice";
-  choice.textContent=option.textContent;
 
-  const palette=celebrationPalette[index%celebrationPalette.length];
-  choice.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
-  choice.style.color=palette[1];
-  choice.setAttribute("role","option");
-  choice.setAttribute("aria-selected","false");
+    const choice=document.createElement("button");
+    choice.type="button";
+    choice.className="celebration-choice";
+    choice.textContent=option.textContent;
 
-  choice.addEventListener("click",()=>{
-    celebrationSelect.value=option.value;
-    pickerTrigger.textContent=option.textContent;
-    pickerTrigger.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
-    pickerTrigger.style.color=palette[1];
+    const palette=celebrationPalette[index%celebrationPalette.length];
 
-    pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>{
-      item.setAttribute("aria-selected","false");
+    choice.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
+    choice.style.color=palette[1];
+    choice.setAttribute("role","option");
+    choice.setAttribute("aria-selected","false");
+
+    choice.addEventListener("click",()=>{
+
+        celebrationSelect.value=option.value;
+        pickerTrigger.textContent=option.textContent;
+        pickerTrigger.style.background=`linear-gradient(135deg,${palette[0]},${palette[0]}dd)`;
+        pickerTrigger.style.color=palette[1];
+
+        pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>{
+            item.setAttribute("aria-selected","false");
+        });
+
+        choice.setAttribute("aria-selected","true");
+
+        picker.classList.remove("open");
+        pickerTrigger.setAttribute("aria-expanded","false");
+
+        const category=option.textContent.replace(/^[^\p{L}\p{N}]+\s*/u,"").trim();
+
+        showSubcategories(category);
+
     });
 
-    choice.setAttribute("aria-selected","true");
-    picker.classList.remove("open");
-    pickerTrigger.setAttribute("aria-expanded","false");
+    pickerMenu.appendChild(choice);
 
-    const category=option.textContent.replace(/^[^\p{L}\p{N}]+\s*/u,"").trim();
-    showSubcategories(category);
-  });
-
-  pickerMenu.appendChild(choice);
 });
 
 
-/* =====================================================
+/* =========================================
    SUBCATEGORY DISPLAY
-===================================================== */
+========================================= */
 
 function showSubcategories(category){
-  const items=celebrationSubcategories[category]||[];
 
-  subcategoryInput.value="";
-  subcategoryHeading.textContent=category.toUpperCase()+" — SELECT A SUBCATEGORY";
-  subcategoryGrid.replaceChildren();
+    const items=celebrationSubcategories[category]||[];
 
-  items.forEach(label=>{
-    const card=document.createElement("button");
-    card.type="button";
-    card.className="subcategory-choice";
-    card.textContent=label;
-    card.setAttribute("aria-pressed","false");
+    subcategoryInput.value="";
+    subcategoryHeading.textContent=category.toUpperCase()+" — SELECT A SUBCATEGORY";
+    subcategoryGrid.replaceChildren();
 
-    card.addEventListener("click",()=>{
-      subcategoryGrid.querySelectorAll(".subcategory-choice").forEach(item=>{
-        item.setAttribute("aria-pressed","false");
-      });
+    items.forEach(label=>{
 
-      card.setAttribute("aria-pressed","true");
-      subcategoryInput.value=label;
+        const card=document.createElement("button");
+        card.type="button";
+        card.className="subcategory-choice";
+        card.textContent=label;
+        card.setAttribute("aria-pressed","false");
+
+        card.addEventListener("click",()=>{
+
+            subcategoryGrid.querySelectorAll(".subcategory-choice").forEach(item=>{
+                item.setAttribute("aria-pressed","false");
+            });
+
+            card.setAttribute("aria-pressed","true");
+            subcategoryInput.value=label;
+
+        });
+
+        subcategoryGrid.appendChild(card);
+
     });
 
-    subcategoryGrid.appendChild(card);
-  });
 }
 
 pickerTrigger.addEventListener("click",()=>{
-  const isOpen=picker.classList.toggle("open");
-  pickerTrigger.setAttribute("aria-expanded",String(isOpen));
+
+    const isOpen=picker.classList.toggle("open");
+
+    pickerTrigger.setAttribute("aria-expanded",String(isOpen));
+
 });
 
 document.addEventListener("click",event=>{
-  if(!picker.contains(event.target)){
-    picker.classList.remove("open");
-    pickerTrigger.setAttribute("aria-expanded","false");
-  }
+
+    if(!picker.contains(event.target)){
+
+        picker.classList.remove("open");
+        pickerTrigger.setAttribute("aria-expanded","false");
+
+    }
+
 });
 
 document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){
-    picker.classList.remove("open");
-    pickerTrigger.setAttribute("aria-expanded","false");
-  }
-});
 
+    if(event.key==="Escape"){
 
-/* =====================================================
-   SUBMIT GENUINE ANNOUNCEMENT TO FIREBASE
-   Existing database path is preserved:
-   birthdayWishes
-===================================================== */
+        picker.classList.remove("open");
+        pickerTrigger.setAttribute("aria-expanded","false");
 
-announcementForm.addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const celebrantName=document.getElementById("celebrantName").value.trim();
-  const celebrationType=celebrationSelect.value.trim();
-  const celebrationSubcategory=subcategoryInput.value.trim();
-  const selectedCountry=announcementCountry.value.trim();
-
-  if(!celebrantName||!celebrationType||!celebrationSubcategory||!selectedCountry){
-    showAnnouncementStatus(
-      "Please complete your name, celebration category, subcategory and country.",
-      true
-    );
-    return;
-  }
-
-  announcementSend.disabled=true;
-  announcementSend.textContent="SUBMITTING...";
-
-  try{
-    if(!auth.currentUser){
-      await signInAnonymously(auth);
     }
 
-    await push(ref(db,"birthdayWishes"),{
-      requestType:"liveAnnouncement",
-      celebrantName,
-      celebrationType,
-      celebrationSubcategory,
-      celebrationDetails:celebrationSubcategory,
-      country:selectedCountry,
-      announcementDate:announcementDate.dataset.date||localDateKey(),
-      message:"FREE LIVE ON-AIR ANNOUNCEMENT",
-      createdAt:serverTimestamp(),
-      status:"new"
-    });
-
-    announcementForm.reset();
-
-    subcategoryInput.value="";
-    pickerTrigger.textContent="SELECT TYPE OF CELEBRATION";
-    pickerTrigger.style.background="";
-    pickerTrigger.style.color="";
-
-    pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>{
-      item.setAttribute("aria-selected","false");
-    });
-
-    subcategoryHeading.textContent="SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES";
-    subcategoryGrid.innerHTML=
-      '<div class="subcategory-placeholder">Your subcategories will appear here.</div>';
-
-    showAnnouncementStatus(
-      "Your free live on-air announcement request has been submitted successfully!"
-    );
-
-  }catch(error){
-    console.error("Live announcement request error:",error);
-
-    showAnnouncementStatus(
-      "We could not submit your request. Please try again.",
-      true
-    );
-
-  }finally{
-    announcementSend.disabled=false;
-    announcementSend.textContent="SUBMIT FREE ANNOUNCEMENT";
-  }
 });
 
-</script></body>
+
+/* =========================================
+   SUBMIT ANNOUNCEMENT
+   EXISTING DATABASE PATH: birthdayWishes
+========================================= */
+
+announcementForm.addEventListener("submit",async event=>{
+
+    event.preventDefault();
+
+    const celebrantName=document.getElementById("celebrantName").value.trim();
+    const celebrationType=celebrationSelect.value.trim();
+    const celebrationSubcategory=subcategoryInput.value.trim();
+    const selectedCountry=announcementCountry.value.trim();
+
+    if(!celebrantName||!celebrationType||!celebrationSubcategory||!selectedCountry){
+
+        showAnnouncementStatus(
+            "Please complete your name, celebration category, subcategory and country.",
+            true
+        );
+
+        return;
+
+    }
+
+    announcementSend.disabled=true;
+    announcementSend.textContent="SUBMITTING...";
+
+    try{
+
+        if(!auth.currentUser){
+            await signInAnonymously(auth);
+        }
+
+        await push(ref(db,"birthdayWishes"),{
+
+            requestType:"liveAnnouncement",
+            celebrantName,
+            celebrationType,
+            celebrationSubcategory,
+            celebrationDetails:celebrationSubcategory,
+            country:selectedCountry,
+            announcementDate:announcementDate.dataset.date||localDateKey(),
+            message:"FREE LIVE ON-AIR ANNOUNCEMENT",
+            createdAt:serverTimestamp(),
+            status:"new"
+
+        });
+
+        announcementForm.reset();
+
+        subcategoryInput.value="";
+
+        pickerTrigger.textContent="SELECT TYPE OF CELEBRATION";
+        pickerTrigger.style.background="";
+        pickerTrigger.style.color="";
+
+        pickerMenu.querySelectorAll(".celebration-choice").forEach(item=>{
+            item.setAttribute("aria-selected","false");
+        });
+
+        subcategoryHeading.textContent="SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES";
+
+        subcategoryGrid.innerHTML=
+            '<div class="subcategory-placeholder">Your subcategories will appear here.</div>';
+
+        showAnnouncementStatus(
+            "Your free live on-air announcement request has been submitted successfully!"
+        );
+
+    }catch(error){
+
+        console.error("Live announcement request error:",error);
+
+        showAnnouncementStatus(
+            "We could not submit your request. Please try again.",
+            true
+        );
+
+    }finally{
+
+        announcementSend.disabled=false;
+        announcementSend.textContent="SUBMIT FREE ANNOUNCEMENT";
+
+    }
+
+});
+
+</script>
+
+
+<!-- =========================================
+     LIVE CALL FIREBASE / WEBRTC SCRIPT
+========================================= -->
+
+<script type="module">
+
+import { auth, db } from "./js/firebase.js";
+
+import {
+    signInAnonymously,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+    ref,
+    update,
+    onValue,
+    onDisconnect
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+import {
+    connectCaller,
+    muteLocalMicrophone,
+    closeWebRTC
+} from "./js/webrtc.js";
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const joinArea = document.getElementById("joinArea");
+const waitingScreen = document.getElementById("waitingScreen");
+const liveScreen = document.getElementById("liveScreen");
+const disconnectedScreen = document.getElementById("disconnectedScreen");
+
+const countryCode = document.getElementById("countryCode");
+const phoneNumber = document.getElementById("phoneNumber");
+
+const callNowButton = document.getElementById("callNowButton");
+const playLiveButton = document.getElementById("playLiveButton");
+const muteButton = document.getElementById("muteButton");
+
+const formMessage = document.getElementById("formMessage");
+const liveMessage = document.getElementById("liveMessage");
+
+const waitingPhone = document.getElementById("waitingPhone");
+const livePhone = document.getElementById("livePhone");
+
+const liveTitle = document.getElementById("liveTitle");
+const liveDescription = document.getElementById("liveDescription");
+
+
+/* =========================================
+   CALLER STATE
+========================================= */
+
+let callerUid = null;
+let callerRef = null;
+let callerListener = null;
+
+let currentPhone = "";
+let callerAuthorized = false;
+let microphoneActive = false;
+let submitting = false;
+let connecting = false;
+let authReady = false;
+let pageLeaving = false;
+
+
+/* =========================================
+   MESSAGE DISPLAY
+========================================= */
+
+function showMessage(element, message, type="error"){
+
+    element.textContent = message;
+    element.className = "message " + type;
+
+}
+
+function hideMessage(element){
+
+    element.textContent = "";
+    element.className = "message";
+
+}
+
+
+/* =========================================
+   SCREEN CONTROL
+========================================= */
+
+function showScreen(screen){
+
+    joinArea.classList.add("hidden");
+
+    waitingScreen.style.display = "none";
+    liveScreen.style.display = "none";
+    disconnectedScreen.style.display = "none";
+
+    screen.style.display = "block";
+
+}
+
+
+/* =========================================
+   INTERNATIONAL PHONE NORMALIZATION
+========================================= */
+
+function normalizePhone(){
+
+    let raw = String(phoneNumber.value || "").trim();
+
+    if(!raw){
+        throw new Error("Please enter your phone number.");
+    }
+
+    let digits = raw.replace(/\D/g,"");
+    let internationalNumber;
+
+    if(raw.startsWith("+")){
+
+        internationalNumber = "+" + digits;
+
+    }else{
+
+        if(digits.startsWith("00")){
+
+            internationalNumber = "+" + digits.substring(2);
+
+        }else{
+
+            digits = digits.replace(/^0+/,"");
+
+            const dialCode = countryCode.value;
+
+            internationalNumber = dialCode + digits;
+
+        }
+
+    }
+
+    const finalDigits = internationalNumber.replace(/\D/g,"");
+
+    if(finalDigits.length < 7 || finalDigits.length > 15){
+
+        throw new Error("Please enter a valid international phone number.");
+
+    }
+
+    return "+" + finalDigits;
+
+}
+
+
+/* =========================================
+   CALLER ID
+========================================= */
+
+function makeCallerId(phone){
+
+    return "caller_" + phone.replace(/\D/g,"");
+
+}
+
+
+/* =========================================
+   FIREBASE AUTHENTICATION
+========================================= */
+
+onAuthStateChanged(auth, async (user)=>{
+
+    if(user){
+
+        authReady = true;
+        callNowButton.disabled = false;
+
+        return;
+
+    }
+
+    try{
+
+        callNowButton.disabled = true;
+
+        await signInAnonymously(auth);
+
+    }catch(error){
+
+        console.error("Anonymous authentication error:",error);
+
+        showMessage(
+            formMessage,
+            "We could not connect securely. Please refresh and try again."
+        );
+
+        callNowButton.disabled = true;
+
+    }
+
+});
+
+
+/* =========================================
+   CALL REQUEST REGISTRATION
+========================================= */
+
+async function registerCaller(){
+
+    if(submitting) return;
+
+    submitting = true;
+    callNowButton.disabled = true;
+
+    hideMessage(formMessage);
+
+    try{
+
+        if(!authReady || !auth.currentUser){
+
+            throw new Error("Please wait while we connect you.");
+
+        }
+
+        const phone = normalizePhone();
+
+        currentPhone = phone;
+        callerUid = makeCallerId(phone);
+
+        callerRef = ref(db,"callers/" + callerUid);
+
+        const now = Date.now();
+
+        await update(callerRef,{
+
+            phone:phone,
+
+            status:"waiting",
+
+            muted:true,
+
+            allowedToSpeak:false,
+
+            online:true,
+
+            lastSeen:now,
+
+            joinedAt:now
+
+        });
+
+        await onDisconnect(callerRef).update({
+
+            online:false,
+
+            status:"offline",
+
+            muted:true,
+
+            allowedToSpeak:false,
+
+            lastSeen:Date.now()
+
+        });
+
+        waitingPhone.textContent = phone;
+        livePhone.textContent = phone;
+
+        showScreen(waitingScreen);
+
+        startCallerListener();
+
+    }catch(error){
+
+        console.error("Caller registration error:",error);
+
+        showMessage(
+            formMessage,
+            error.message || "Unable to send your call request. Please try again."
+        );
+
+        callNowButton.disabled = false;
+
+    }finally{
+
+        submitting = false;
+
+    }
+
+}
+
+callNowButton.addEventListener("click",registerCaller);
+
+
+/* =========================================
+   LISTEN FOR ADMIN APPROVAL
+========================================= */
+
+function startCallerListener(){
+
+    if(!callerRef) return;
+
+    if(callerListener){
+
+        callerListener();
+        callerListener = null;
+
+    }
+
+    callerListener = onValue(callerRef,async(snapshot)=>{
+
+        if(!snapshot.exists()) return;
+
+        const data = snapshot.val() || {};
+
+        if(
+            data.status === "disconnected" ||
+            data.online === false
+        ){
+
+            callerAuthorized = false;
+
+            if(microphoneActive){
+
+                try{
+
+                    await muteLocalMicrophone(true);
+                    await closeWebRTC(callerUid);
+
+                }catch(error){
+
+                    console.warn(error);
+
+                }
+
+            }
+
+            microphoneActive = false;
+
+            showScreen(disconnectedScreen);
+
+            return;
+
+        }
+
+
+        if(data.allowedToSpeak === true){
+
+            callerAuthorized = true;
+
+            showScreen(liveScreen);
+
+            if(!microphoneActive){
+
+                liveTitle.textContent = "YOU ARE INVITED LIVE ON-AIR!";
+
+                liveDescription.textContent =
+                    "The studio has approved your request. Press PLAY LIVE AUDIO when you are ready to activate your microphone.";
+
+                playLiveButton.classList.remove("hidden");
+                playLiveButton.disabled = false;
+
+            }
+
+        }else{
+
+            callerAuthorized = false;
+
+            if(microphoneActive){
+
+                try{
+
+                    await muteLocalMicrophone(true);
+
+                }catch(error){
+
+                    console.warn(error);
+
+                }
+
+                microphoneActive = false;
+
+                muteButton.classList.add("hidden");
+                playLiveButton.classList.remove("hidden");
+
+                liveTitle.textContent = "MICROPHONE ON HOLD";
+
+                liveDescription.textContent =
+                    "The studio has temporarily placed your microphone on hold.";
+
+            }else{
+
+                showScreen(waitingScreen);
+
+            }
+
+        }
+
+
+        if(data.muted === true && microphoneActive){
+
+            try{
+
+                await muteLocalMicrophone(true);
+
+                microphoneActive = false;
+
+                muteButton.textContent = "UNMUTE MICROPHONE";
+
+                showMessage(
+                    liveMessage,
+                    "The studio has muted your microphone.",
+                    "error"
+                );
+
+            }catch(error){
+
+                console.error("Microphone mute error:",error);
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   START LIVE AUDIO
+========================================= */
+
+playLiveButton.addEventListener("click",async()=>{
+
+    if(connecting || microphoneActive) return;
+
+    if(!callerUid || !callerAuthorized){
+
+        showMessage(
+            liveMessage,
+            "Please wait for the studio to approve your call."
+        );
+
+        return;
+
+    }
+
+    connecting = true;
+    playLiveButton.disabled = true;
+
+    hideMessage(liveMessage);
+
+    playLiveButton.textContent = "CONNECTING TO STUDIO...";
+
+    try{
+
+        await connectCaller(callerUid);
+
+        if(!callerAuthorized){
+
+            throw new Error("The studio approval is no longer active.");
+
+        }
+
+        await update(callerRef,{
+
+            muted:false,
+
+            allowedToSpeak:true,
+
+            status:"speaking",
+
+            online:true,
+
+            lastSeen:Date.now()
+
+        });
+
+        microphoneActive = true;
+
+        liveTitle.textContent = "YOU ARE LIVE ON-AIR!";
+
+        liveDescription.textContent =
+            "Your microphone is connected. You are now live with Kulzzy Radio.";
+
+        playLiveButton.classList.add("hidden");
+
+        muteButton.classList.remove("hidden");
+        muteButton.textContent = "MUTE MICROPHONE";
+
+        showMessage(
+            liveMessage,
+            "Your live audio connection has been started.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error("Live audio connection error:",error);
+
+        try{
+
+            await closeWebRTC(callerUid);
+
+        }catch(closeError){
+
+            console.warn(closeError);
+
+        }
+
+        microphoneActive = false;
+
+        playLiveButton.classList.remove("hidden");
+        playLiveButton.disabled = false;
+        playLiveButton.textContent = "PLAY LIVE AUDIO";
+
+        showMessage(
+            liveMessage,
+            error.message || "Unable to connect your microphone. Please check your microphone permission and try again."
+        );
+
+    }finally{
+
+        connecting = false;
+
+        if(!microphoneActive){
+
+            playLiveButton.disabled = false;
+
+        }
+
+    }
+
+});
+
+
+/* =========================================
+   MUTE / UNMUTE MICROPHONE
+========================================= */
+
+muteButton.addEventListener("click",async()=>{
+
+    if(!microphoneActive || !callerUid || !callerRef) return;
+
+    const currentlyMuted =
+        muteButton.textContent.includes("UNMUTE");
+
+    try{
+
+        const nextMuted = !currentlyMuted;
+
+        await muteLocalMicrophone(nextMuted);
+
+        await update(callerRef,{
+
+            muted:nextMuted,
+
+            allowedToSpeak:true,
+
+            status:nextMuted ? "muted" : "speaking",
+
+            online:true,
+
+            lastSeen:Date.now()
+
+        });
+
+        muteButton.textContent = nextMuted
+            ? "UNMUTE MICROPHONE"
+            : "MUTE MICROPHONE";
+
+        liveTitle.textContent = nextMuted
+            ? "YOUR MICROPHONE IS MUTED"
+            : "YOU ARE LIVE ON-AIR!";
+
+        liveDescription.textContent = nextMuted
+            ? "Your microphone is muted. Press UNMUTE MICROPHONE when you are ready to speak."
+            : "Your microphone is active. You are live with Kulzzy Radio.";
+
+        showMessage(
+            liveMessage,
+            nextMuted
+                ? "Your microphone has been muted."
+                : "Your microphone is now active.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error("Microphone control error:",error);
+
+        showMessage(
+            liveMessage,
+            "We could not change your microphone setting. Please try again."
+        );
+
+    }
+
+});
+
+
+/* =========================================
+   LEAVING THE PAGE
+========================================= */
+
+window.addEventListener("beforeunload",()=>{
+
+    pageLeaving = true;
+
+    if(callerListener){
+
+        callerListener();
+        callerListener = null;
+
+    }
+
+    if(callerUid){
+
+        try{
+
+            closeWebRTC(callerUid);
+
+        }catch(error){
+
+            console.warn(error);
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
 </html>
