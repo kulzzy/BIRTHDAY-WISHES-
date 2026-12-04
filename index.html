@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07152f">
-<title>Kulzzy Radio | Announce Me Live On-Air</title>
-
-<style>
+<title>Kulzzy Radio | Announce Me Live On-Air</title><style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
 body{
@@ -129,155 +126,82 @@ body{
 .announcement-status.show{display:block;background:#153f28;color:#b9ffd0;border:1px solid #42cf75}
 .announcement-status.error{background:#4a1e25;color:#ffd1d7;border-color:#ff6575}
 
-/* Public booking ticker */
-.booking-feed{
-  position:relative;margin:15px 0 0;padding:17px 15px;
-  border:1px solid rgba(255,191,22,.75);border-radius:15px;
-  background:linear-gradient(135deg,#0c1e3a,#061126);
-  box-shadow:0 9px 24px rgba(0,0,0,.28);overflow:hidden;
-}
-.feed-kicker{text-align:center;color:#d6b45d;font-size:10px;font-weight:950;letter-spacing:2px}
-.feed-heading{
-  text-align:center;margin:6px 0 13px;color:#fff;
-  font-size:16px;font-weight:950;letter-spacing:.5px;
-}
-.booking-slide{
-  min-height:105px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  opacity:1;transform:translateY(0);
-  transition:opacity .35s ease,transform .35s ease;
-}
-.booking-slide.changing{opacity:0;transform:translateY(8px)}
-.booking-name{
-  color:#ffcf50;font-size:clamp(20px,5vw,27px);
-  font-weight:950;line-height:1.2;overflow-wrap:anywhere;
-}
-.booking-category{margin-top:7px;color:#fff;font-size:14px;font-weight:800;line-height:1.4}
-.booking-meta{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:7px 16px;margin-top:11px;
-  color:#cbd5e5;font-size:12px;font-weight:700;
-}
-.feed-empty{
-  min-height:75px;display:flex;align-items:center;
-  justify-content:center;text-align:center;
-  color:#d7dfed;font-size:13px;font-weight:700;line-height:1.5;
-}
-.feed-counter{
-  margin-top:10px;text-align:center;color:#8192aa;
-  font-size:10px;font-weight:800;letter-spacing:1px;
-}
 @media(min-width:620px){
   body{padding:25px 18px 45px}
   .announcement-section{padding:24px}
   .announcement-form{grid-template-columns:1fr 1fr}
   .announcement-send{grid-column:1/-1;max-width:360px;justify-self:center}
-  .booking-feed{padding:20px}
-  .booking-slide{min-height:115px}
 }
 @media(max-width:380px){.subcategory-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.booking-slide{transition:none}}
-</style>
-</head>
-
-<body>
-<div class="page">
-
-<div class="brand">KULZZY RADIO NETWORK · CELEBRATING LIVES EVERYDAY</div>
-<div class="decor"><i></i><b></b><i></i></div>
-
-<section class="announcement-section" aria-labelledby="announcementTitle">
-
-  <h2 id="announcementTitle" class="announcement-title">ANNOUNCE ME LIVE ON-AIR</h2>
-  <p class="announcement-subtitle">( Free Celebration Announcements )</p>
-
-  <div class="announcement-date-wrap">
+</style></head><body>
+<div class="page"><div class="brand">KULZZY RADIO NETWORK · CELEBRATING LIVES EVERYDAY</div>
+<div class="decor"><i></i><b></b><i></i></div><section class="announcement-section" aria-labelledby="announcementTitle">  <h2 id="announcementTitle" class="announcement-title">ANNOUNCE ME LIVE ON-AIR</h2>
+  <p class="announcement-subtitle">( Free Celebration Announcements )</p>  <div class="announcement-date-wrap">
     <label for="announcementDate">ANNOUNCEMENT DATE (AUTOMATIC)</label>
     <input id="announcementDate" name="announcementDate" type="text" readonly aria-readonly="true">
-  </div>
+  </div>  <form id="announcementForm" class="announcement-form"><input id="celebrantName" name="celebrantName"
+  type="text" maxlength="100" placeholder="Your name"
+  aria-label="Your name" required>
 
-  <form id="announcementForm" class="announcement-form">
+<select id="celebrationType" name="celebrationType"
+  aria-label="Type of celebration" required>
+  <option value="" selected disabled>SELECT TYPE OF CELEBRATION</option>
+  <option value="6:00 AM — 🎂 Birthday Celebration">🎂 Birthday Celebration</option>
+  <option value="7:00 AM — 💼 Career Celebration">💼 Career Celebration</option>
+  <option value="8:00 AM — 🎓 Academic Achievement">🎓 Academic Achievement</option>
+  <option value="9:00 AM — 💍 Marriage Celebration">💍 Marriage Celebration</option>
+  <option value="10:00 AM — 👶 New Baby Celebration">👶 New Baby Celebration</option>
+  <option value="11:00 AM — 🏆 Recognition Celebration">🏆 Recognition Celebration</option>
+  <option value="12:00 PM — 💰 Business Success Celebration">💰 Business Success Celebration</option>
+  <option value="1:00 PM — 🏡 Property Celebration">🏡 Property Celebration</option>
+  <option value="2:00 PM — 💵 Financial Breakthrough Celebration">💵 Financial Breakthrough Celebration</option>
+  <option value="3:00 PM — 🚀 Personal Achievement Celebration">🚀 Personal Achievement Celebration</option>
+  <option value="4:00 PM — 🎵 Creative Achievement Celebration">🎵 Creative Achievement Celebration</option>
+  <option value="5:00 PM — ❤️ Family Celebration">❤️ Family Celebration</option>
+  <option value="6:00 PM — 🌍 Leadership Celebration">🌍 Leadership Celebration</option>
+  <option value="7:00 PM — ✈️ International Achievement Celebration">✈️ International Achievement Celebration</option>
+  <option value="8:00 PM — 📚 Professional Qualification Celebration">📚 Professional Qualification Celebration</option>
+  <option value="9:00 PM — 🥇 Sports Victory Celebration">🥇 Sports Victory Celebration</option>
+  <option value="10:00 PM — 🙏 Personal Victory Celebration">🙏 Personal Victory Celebration</option>
+  <option value="12:00 AM — 🎉 New Beginning Celebration">🎉 New Beginning Celebration</option>
+  <option value="1:00 AM — 🏢 Entrepreneurship Celebration">🏢 Entrepreneurship Celebration</option>
+  <option value="2:00 AM — 🌟 Project Achievement Celebration">🌟 Project Achievement Celebration</option>
+  <option value="3:00 AM — 🤝 Reunion Celebration">🤝 Reunion Celebration</option>
+  <option value="4:00 AM — 🎖️ Promotion Celebration">🎖️ Promotion Celebration</option>
+  <option value="5:00 AM — ❤️ Everyday Happiness Celebration">❤️ Everyday Happiness Celebration</option>
+  <option value="6:00 AM — 🌿 Health & Wellness Celebration">❤️ Health &amp; Wellness Celebration</option>
+  <option value="7:00 AM — 🌎 Travel & Adventure Celebration">🌎 Travel &amp; Adventure Celebration</option>
+</select>
 
-    <input id="celebrantName" name="celebrantName"
-      type="text" maxlength="100" placeholder="Your name"
-      aria-label="Your name" required>
-
-    <select id="celebrationType" name="celebrationType"
-      aria-label="Type of celebration" required>
-      <option value="" selected disabled>SELECT TYPE OF CELEBRATION</option>
-      <option value="6:00 AM — 🎂 Birthday Celebration">🎂 Birthday Celebration</option>
-      <option value="7:00 AM — 💼 Career Celebration">💼 Career Celebration</option>
-      <option value="8:00 AM — 🎓 Academic Achievement">🎓 Academic Achievement</option>
-      <option value="9:00 AM — 💍 Marriage Celebration">💍 Marriage Celebration</option>
-      <option value="10:00 AM — 👶 New Baby Celebration">👶 New Baby Celebration</option>
-      <option value="11:00 AM — 🏆 Recognition Celebration">🏆 Recognition Celebration</option>
-      <option value="12:00 PM — 💰 Business Success Celebration">💰 Business Success Celebration</option>
-      <option value="1:00 PM — 🏡 Property Celebration">🏡 Property Celebration</option>
-      <option value="2:00 PM — 💵 Financial Breakthrough Celebration">💵 Financial Breakthrough Celebration</option>
-      <option value="3:00 PM — 🚀 Personal Achievement Celebration">🚀 Personal Achievement Celebration</option>
-      <option value="4:00 PM — 🎵 Creative Achievement Celebration">🎵 Creative Achievement Celebration</option>
-      <option value="5:00 PM — ❤️ Family Celebration">❤️ Family Celebration</option>
-      <option value="6:00 PM — 🌍 Leadership Celebration">🌍 Leadership Celebration</option>
-      <option value="7:00 PM — ✈️ International Achievement Celebration">✈️ International Achievement Celebration</option>
-      <option value="8:00 PM — 📚 Professional Qualification Celebration">📚 Professional Qualification Celebration</option>
-      <option value="9:00 PM — 🥇 Sports Victory Celebration">🥇 Sports Victory Celebration</option>
-      <option value="10:00 PM — 🙏 Personal Victory Celebration">🙏 Personal Victory Celebration</option>
-      <option value="12:00 AM — 🎉 New Beginning Celebration">🎉 New Beginning Celebration</option>
-      <option value="1:00 AM — 🏢 Entrepreneurship Celebration">🏢 Entrepreneurship Celebration</option>
-      <option value="2:00 AM — 🌟 Project Achievement Celebration">🌟 Project Achievement Celebration</option>
-      <option value="3:00 AM — 🤝 Reunion Celebration">🤝 Reunion Celebration</option>
-      <option value="4:00 AM — 🎖️ Promotion Celebration">🎖️ Promotion Celebration</option>
-      <option value="5:00 AM — ❤️ Everyday Happiness Celebration">❤️ Everyday Happiness Celebration</option>
-      <option value="6:00 AM — 🌿 Health & Wellness Celebration">🌿 Health &amp; Wellness Celebration</option>
-      <option value="7:00 AM — 🌎 Travel & Adventure Celebration">🌎 Travel &amp; Adventure Celebration</option>
-    </select>
-
-    <div class="subcategory-heading" id="subcategoryHeading">
-      SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES
-    </div>
-
-    <div id="subcategoryGrid" class="subcategory-grid" role="group"
-      aria-label="Celebration subcategories">
-      <div class="subcategory-placeholder">Your subcategories will appear here.</div>
-    </div>
-
-    <input type="hidden" id="celebrationSubcategory"
-      name="celebrationSubcategory" value="">
-
-    <select id="announcementCountry" name="country"
-      aria-label="Select your country" required>
-      <option value="" selected disabled>SELECT YOUR COUNTRY</option>
-    </select>
-
-    <button id="announcementSend" class="announcement-send" type="submit">
-      SUBMIT FREE ANNOUNCEMENT
-    </button>
-
-  </form>
-
-  <div id="announcementStatus" class="announcement-status"
-    role="status" aria-live="polite"></div>
-</section>
-
-<section class="booking-feed" aria-label="Latest genuine celebration bookings">
-  <div class="feed-kicker">KULZZY RADIO · LIVE COMMUNITY</div>
-  <h2 class="feed-heading">LATEST CELEBRATION ANNOUNCEMENTS</h2>
-
-  <div id="bookingSlide" class="booking-slide" aria-live="polite">
-    <div class="feed-empty">Loading genuine celebration bookings…</div>
-  </div>
-
-  <div id="bookingCounter" class="feed-counter">LIVE PUBLIC BOOKING FEED</div>
-</section>
-
+<div class="subcategory-heading" id="subcategoryHeading">
+  SELECT A MAIN CATEGORY TO VIEW ITS SUBCATEGORIES
 </div>
 
-<script type="module">
+<div id="subcategoryGrid" class="subcategory-grid" role="group"
+  aria-label="Celebration subcategories">
+  <div class="subcategory-placeholder">Your subcategories will appear here.</div>
+</div>
+
+<input type="hidden" id="celebrationSubcategory"
+  name="celebrationSubcategory" value="">
+
+<select id="announcementCountry" name="country"
+  aria-label="Select your country" required>
+  <option value="" selected disabled>SELECT YOUR COUNTRY</option>
+</select>
+
+<button id="announcementSend" class="announcement-send" type="submit">
+  SUBMIT FREE ANNOUNCEMENT
+</button>
+
+  </form>  <div id="announcementStatus" class="announcement-status"
+    role="status" aria-live="polite"></div>
+</section></div><script type="module">
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
 import {
-  getDatabase,ref,push,serverTimestamp,onValue
+  getDatabase,ref,push,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
 
 import {
@@ -817,209 +741,5 @@ announcementForm.addEventListener("submit",async event=>{
   }
 });
 
-
-/* =====================================================
-   PUBLIC GENUINE BOOKING FEED
-   - Reads only liveAnnouncement records.
-   - No sample names or fictional bookings.
-   - Existing Firebase bookings remain visible.
-   - Newest genuine booking appears first.
-   - Displays celebrant, category, country, date and time.
-   - Rotates every six seconds.
-===================================================== */
-
-const bookingSlide=document.getElementById("bookingSlide");
-const bookingCounter=document.getElementById("bookingCounter");
-
-let publicBookings=[];
-let activeBookingIndex=0;
-let rotationTimer=null;
-let transitionTimer=null;
-
-function timestampMillis(value){
-  if(typeof value==="number") return value;
-
-  if(value&&typeof value==="object"&&typeof value.seconds==="number"){
-    return value.seconds*1000;
-  }
-
-  const parsed=Number(value);
-  return Number.isFinite(parsed)?parsed:0;
-}
-
-function safeText(value){
-  return String(value??"").trim();
-}
-
-function formatBookingDate(record){
-  const dateText=safeText(record.announcementDate);
-
-  if(/^\d{4}-\d{2}-\d{2}$/.test(dateText)){
-    const parts=dateText.split("-").map(Number);
-    const date=new Date(parts[0],parts[1]-1,parts[2]);
-
-    return date.toLocaleDateString(undefined,{
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    });
-  }
-
-  const stamp=timestampMillis(record.createdAt);
-
-  if(stamp){
-    return new Date(stamp).toLocaleDateString(undefined,{
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    });
-  }
-
-  return "Date pending";
-}
-
-function formatBookingTime(record){
-  const stamp=timestampMillis(record.createdAt);
-
-  if(!stamp) return "Time pending";
-
-  return new Date(stamp).toLocaleTimeString(undefined,{
-    hour:"numeric",
-    minute:"2-digit"
-  });
-}
-
-function showBooking(index){
-  if(!publicBookings.length){
-    bookingSlide.className="booking-slide";
-    bookingSlide.innerHTML=
-      '<div class="feed-empty">Be the first to submit a free celebration announcement.</div>';
-
-    bookingCounter.textContent="WAITING FOR THE FIRST GENUINE BOOKING";
-    return;
-  }
-
-  const item=publicBookings[index];
-
-  bookingSlide.classList.add("changing");
-
-  if(transitionTimer) clearTimeout(transitionTimer);
-
-  transitionTimer=setTimeout(()=>{
-    bookingSlide.replaceChildren();
-
-    const name=document.createElement("div");
-    name.className="booking-name";
-    name.textContent=item.name;
-
-    const category=document.createElement("div");
-    category.className="booking-category";
-    category.textContent=item.category+
-      (item.subcategory?" · "+item.subcategory:"");
-
-    const meta=document.createElement("div");
-    meta.className="booking-meta";
-
-    const country=document.createElement("span");
-    country.textContent="COUNTRY: "+item.country;
-
-    const date=document.createElement("span");
-    date.textContent="DATE: "+item.date;
-
-    const time=document.createElement("span");
-    time.textContent="TIME: "+item.time;
-
-    meta.append(country,date,time);
-    bookingSlide.append(name,category,meta);
-
-    bookingSlide.classList.remove("changing");
-
-    bookingCounter.textContent=
-      "GENUINE BOOKINGS · "+
-      String(index+1).padStart(2,"0")+
-      " / "+
-      String(publicBookings.length).padStart(2,"0");
-
-  },220);
-}
-
-function restartBookingRotation(){
-  if(rotationTimer){
-    clearInterval(rotationTimer);
-    rotationTimer=null;
-  }
-
-  if(transitionTimer){
-    clearTimeout(transitionTimer);
-    transitionTimer=null;
-  }
-
-  activeBookingIndex=0;
-  showBooking(activeBookingIndex);
-
-  if(publicBookings.length>1){
-    rotationTimer=setInterval(()=>{
-      activeBookingIndex=(activeBookingIndex+1)%publicBookings.length;
-      showBooking(activeBookingIndex);
-    },6000);
-  }
-}
-
-function listenForPublicBookings(){
-  onValue(
-    ref(db,"birthdayWishes"),
-
-    snapshot=>{
-      const records=snapshot.val()||{};
-
-      publicBookings=Object.entries(records)
-
-        .filter(([,item])=>
-          item&&
-          item.requestType==="liveAnnouncement"&&
-          safeText(item.celebrantName)&&
-          safeText(item.celebrationType)
-        )
-
-        .map(([key,item])=>({
-          key,
-          name:safeText(item.celebrantName),
-
-          category:safeText(item.celebrationType)
-            .replace(/^\d{1,2}:\d{2}\s*(AM|PM)\s*[—-]\s*/i,""),
-
-          subcategory:safeText(
-            item.celebrationSubcategory||item.celebrationDetails
-          ),
-
-          country:safeText(item.country)||"Country not provided",
-
-          date:formatBookingDate(item),
-          time:formatBookingTime(item),
-          created:timestampMillis(item.createdAt)
-        }))
-
-        .sort((a,b)=>
-          (b.created-a.created)||b.key.localeCompare(a.key)
-        );
-
-      // Every Firebase update resets the feed to the newest genuine booking.
-      restartBookingRotation();
-    },
-
-    error=>{
-      console.error("Public celebration feed could not load:",error);
-
-      bookingSlide.innerHTML=
-        '<div class="feed-empty">Celebration announcements are temporarily unavailable. Please refresh shortly.</div>';
-
-      bookingCounter.textContent="LIVE FEED CONNECTION";
-    }
-  );
-}
-
-listenForPublicBookings();
-
-</script>
-</body>
+</script></body>
 </html>
